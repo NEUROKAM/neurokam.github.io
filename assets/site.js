@@ -245,7 +245,7 @@ if(document.getElementById('documents') && Object.values(c.catalogue).every(loca
 
 if(document.getElementById('supporters')){
   const approved=c.partenaires.filter(i=>i.confirme===true && i.autorise===true &&
-    i.publie===true && i.nom && i.debut && i.fin && i.categorie && translated(i) && translated(i.programme))
+    i.publie===true && i.nom && i.debut && i.fin && translated(i.categorie) && translated(i) && translated(i.programme))
   if(approved.length){
     const grid=add(block('supporters',fr?'Programmes soutenus':'Supported programmes'),'div')
     grid.className='grid'

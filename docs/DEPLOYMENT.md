@@ -6,3 +6,7 @@
 4. Après validation seulement, choisir **Merge pull request → Confirm merge**. Conserver la configuration Pages actuelle. Suivre **Actions → pages build and deployment** jusqu’au succès.
 5. Ouvrir https://neurokam.github.io/ puis /en/ en navigation privée. Contrôler les menus, les deux PDF, les écrans, les courriels et le sitemap. Si nécessaire, ouvrir la demande fusionnée, choisir **Revert**, examiner puis valider la demande corrective.
 6. Dans Google Search Console, cliquer sur **Ajouter une propriété → Préfixe de l’URL**, saisir https://neurokam.github.io/ puis **Continuer**. Choisir **Balise HTML**, copier la balise fournie dans le head de index.html via une nouvelle demande de fusion. Après publication choisir **Valider**, puis **Sitemaps**, saisir sitemap.xml et cliquer sur **Envoyer**. Aucun code de vérification n’a été inventé.
+
+## Contrôler ce qui est vraiment publié
+
+Dans **Settings → Pages**, vérifier **Deploy from a branch**, **main**, **/ (root)** et HTTPS. Ne rien modifier si ces réglages sont déjà présents. Après succès de la tâche Pages de la bonne révision, lancer `git fetch origin main` puis `python3 outils/publication.py origin/main` avec Python 3.9+, Git et curl. Le contrôle compare les octets de chaque page, des ressources, du sitemap et de robots.txt. Si un fichier diffère, il essaie une URL avec paramètre et signale les divergences, y compris les caches possibles. Une différence isolée ne justifie pas de republier. Vérifier aussi en navigation privée, contrôler l’URL exacte et comparer à nouveau après expiration du cache.
