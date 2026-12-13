@@ -20,3 +20,7 @@ Prévoir un serveur HTTPS privé, authentification multifacteur, contrôles par 
 ## Audience
 
 Le paramètre audience est désactivé. Après revue de confidentialité, true émet seulement des événements locaux neurokam pour page, prototype, programmes, download, pro, demo, benevole et form. Un futur collecteur devra distinguer visites et pages, sans identifiant persistant, adresse électronique, texte de demande, donnée de santé ni URL détaillée. Documenter les durées, le consentement applicable et la méthode de comptage avant tout envoi. Aucun compteur en production.
+
+## Dossiers publics 3.1
+
+Les supports partenaires et jurys restent informatifs. Aucun tarif, encaissement, contrat ou résultat d’audience annoncé. Limites Pages relues le 13 décembre 2026. Toute offre transactionnelle future demanderait un hébergement adapté séparé. Vérifier les droits des photos et la distinction entre affiliation professionnelle et partenariat officiel avant diffusion.

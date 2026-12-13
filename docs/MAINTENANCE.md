@@ -34,3 +34,5 @@ Dans assets/contenus.js, les listes vides restent invisibles. Ajouter les objets
 ## Éviter un mélange de versions
 
 Après toute modification de assets/site.css, assets/site.js ou assets/contenus.js, lancer `python3 outils/versions.py`. Enregistrer avec les ressources les pages HTML modifiées. Les liens utilisent les douze premiers caractères du SHA-256 de chaque fichier. Le contrôle de la demande de fusion vérifie ces références. Les anciennes pages HTML déjà en cache pourront rester visibles jusqu’à leur expiration. Pour une nouvelle édition du site, mettre à jour les mentions de version des pieds de page, les deux accueils et les deux rubriques Actualités. La version de l’application suit son propre calendrier.
+
+Pour les nouvelles publications, appliquer [les règles 3.1](CONTENT_MANAGEMENT.md). Les champs titre, résumé, catégorie, auteur, date ISO et contenu complet bilingue sont nécessaires. Les anciens articles de 3.0 sont conservés dans les archives de la rubrique Actualités. Revoir la biographie du promoteur et les versions des documents avant chaque nouvelle édition.

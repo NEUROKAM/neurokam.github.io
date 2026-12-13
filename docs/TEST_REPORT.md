@@ -33,3 +33,13 @@ Corrections de la branche correctifs/publication-3, vérifiées localement avant
 - Lighthouse mobile local, accueil français du correctif. Performance 76 pendant le parcours automatisé puis 91 en exécution isolée, LCP 2,3 secondes. Accessibilité, bonnes pratiques et SEO à 100 pour les deux essais. Aucun score de production déduit.
 
 Les limites et ressources en attente décrites dans ASSETS_REQUIRED.md restent applicables. Les contrôles ne valident ni la réglementation, ni les données du pilote, ni les fonctions médicales de l’application.
+
+## Version 3.1 · 13 décembre 2026
+
+- Comparaison avant modification de 79 ressources distantes avec main à la révision 6e8cfa2. Toutes identiques. Les mesures suivantes portent sur la branche locale.
+- 51 pages HTML, 50 URL de sitemap, syntaxe JavaScript, liens et fragments, parité des menus, URL de partage, titres, traductions liées, validité des archives ZIP, en-têtes PDF et tailles. Vérifications HTML selon .htmlvalidate.json, synchronisation de la frise et empreintes des ressources.
+- Chromium sur 320, 360, 390, 768, 1024, 1101 et 1440 px, 51 pages sans débordement détecté, aucune erreur JS bloquante. Menu et galerie au clavier. Axe à 1440 px selon les balises documentées plus haut. Un contraste insuffisant du lien vers le promoteur sur Équipe a été corrigé. Nouvelle passe sans violation signalée.
+- Parcours supplémentaires sur neuf rubriques par langue. Texte porté à 32 px à 390 px de large, FAQ au clavier, message en cinq paragraphes, dix jalons, bénévolat par courriel, téléchargement et comparaison binaire des fichiers proposés. Vérification des règles de publication sur données de test exclusivement en mémoire, des URL et des courriels.
+- Contrôle visuel des 16 aperçus, des écrans mobiles et des 48 pages des nouveaux PDF en planches réduites. Extraction de texte sur les 78 pages des six PDF. Chaque nouveau PDF fait 12 pages et environ 1,2 Mo. Les deux archives presse contiennent uniquement le logo, le visuel de partage et les textes publics.
+- Lighthouse 12.8.2, accueil FR local mobile, dernière mesure isolée de cette édition sans photo. Performance 92, accessibilité 100, bonnes pratiques 100 et SEO 100. LCP 2,5 s.
+- Revue des fichiers publics, recherche de motifs de secrets et vérification de liens HTTPS. Pas de secret détecté par ces contrôles. Aucun nouveau script externe exécuté chez le visiteur. Les liens de partage sont ouverts à la demande. Pas de certification clinique, juridique, de sécurité ou WCAG. Aucun test du portrait réel, d’appareil mobile physique, de lecteur d’écran humain ou du déploiement 3.1.
