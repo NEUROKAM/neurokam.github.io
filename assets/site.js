@@ -11,22 +11,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && nav.classList.contains('open')) {toggle(false); menu.focus()}
 })
 const fr = document.documentElement.lang==='fr'
-function reveal(){
-  const target=document.getElementById(location.hash.slice(1))
-  if(target?.matches('details')) target.open=true
-}
-window.addEventListener('hashchange',reveal)
-reveal()
-document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
-  const p=b.previousElementSibling
-  try{
-    await navigator.clipboard.writeText(p.textContent)
-    b.nextElementSibling.textContent=fr?' Modèle copié':' Template copied'
-  }catch{
-    window.getSelection().selectAllChildren(p)
-    b.nextElementSibling.textContent=fr?' Utilisez la commande Copier.':' Use the Copy command.'
-  }
-})
 document.documentElement.classList.add('js')
 const c=contenus
 const label=item=>fr?item.fr:item.en
@@ -55,23 +39,35 @@ if(c.formulaire && document.querySelector('#apply')){
   el.replaceChildren()
   button(el,fr?'Candidater sur le formulaire externe':'Apply on the external form',c.formulaire)
 }
-if(document.querySelector('#channels') && (c.email||c.whatsapp||c.reseaux.length)){
-  const box=block('channels',fr?'Coordonnées officielles':'Official channels')
-  if(c.email) button(box,c.email,'mailto:'+c.email)
-  if(c.whatsapp) button(box,'WhatsApp','https://wa.me/'+c.whatsapp)
-  c.reseaux.forEach(r=>button(box,r.nom,r.url))
-  document.querySelector('#contact p').textContent=fr?'Copier un modèle n’envoie aucun message. Ne communiquez aucune donnée médicale.':'Copying a template sends no message. Do not share health information.'
+/* THEMES */
+const themes={
+  accueil:[['Accueil et navigation','Un point de départ lisible aide un aidant à retrouver une information avec un proche, même lorsqu’ils partagent un téléphone.'],['Home and navigation','A clear starting point can help caregivers find information with a relative, including on a shared phone.']],
+  prevention:[['Prévention neurologique','Des repères concrets peuvent aider les familles à préparer leurs questions lors d’une consultation de prévention.'],['Neurological prevention','Practical guidance can help families prepare questions for a preventive care visit.']],
+  avc:[['Sensibilisation aux AVC','Des mots familiers pour parler des signes d’alerte peuvent aider l’entourage à comprendre pourquoi il faut appeler les secours sans délai.'],['Stroke awareness','Familiar words for warning signs can help relatives understand why they need to contact emergency services immediately.']],
+  epilepsie:[['Épilepsie','Une explication accessible des crises peut ouvrir le dialogue avec les proches et aider à combattre les préjugés.'],['Epilepsy','An accessible explanation of seizures can encourage conversations with relatives and help challenge stigma.']],
+  aidants:[['Patients et aidants','Des informations partagées facilitent la préparation du retour à domicile et la répartition du soutien familial.'],['Patients and caregivers','Shared information can help families prepare for the return home and divide care tasks.']],
+  readaptation:[['Réadaptation','Entre deux rendez-vous parfois éloignés, les familles ont besoin de repères pour discuter des consignes avec les soignants.'],['Rehabilitation','When appointments are far apart, families need practical prompts to discuss care instructions with professionals.']],
+  inclusion:[['Inclusion et accessibilité','Adapter la lecture et les modes de consultation vise à mieux inclure les personnes en situation de handicap.'],['Inclusion and accessibility','Adapting reading and interaction options aims to include people with disabilities.']],
+  langues:[['Langues locales','Des formulations comprises en famille peuvent rendre les messages de prévention plus utiles au quotidien, notamment en contexte multilingue.'],['Local languages','Wording understood across the family can make prevention advice more useful in multilingual communities.']],
+  horsligne:[['Accès hors connexion','Pouvoir revoir une ressource sans réseau répond aux contraintes de couverture et de coût des données mobiles.'],['Offline access','Revisiting materials without a connection can address gaps in coverage and mobile data costs.']],
+  autres:[['Autres usages documentés','Ces exemples offrent aux communautés et aux professionnels un support pour discuter de leurs besoins avant le pilote.'],['Other documented uses','These examples give communities and professionals a starting point for discussing needs before the pilot.']]
 }
 if(document.querySelector('#media')){
   if(c.captures.length){
-    const box=block('media',fr?'Captures du prototype':'Prototype screenshots')
+    const box=block('media',fr?'Le prototype en images':'Inside the prototype')
     const dialog=add(box,'dialog')
     dialog.setAttribute('aria-label',fr?'Agrandissement':'Enlarged view')
     add(dialog,'button',fr?'Fermer':'Close').onclick=()=>dialog.close()
     const large=add(dialog,'img'),caption=add(dialog,'p')
-    const gallery=add(box,'div')
-    gallery.className='grid gallery'
-    c.captures.forEach(item=>{
+    for(const [key,copy] of Object.entries(themes)){
+      const shots=c.captures.filter(item=>(item.theme||'autres')===key)
+      if(!shots.length) continue
+      const [heading,comment]=copy[fr?0:1]
+      add(box,'h3',heading)
+      add(box,'p',comment)
+      const gallery=add(box,'div')
+      gallery.className='grid gallery'
+      shots.forEach(item=>{
       const b=add(gallery,'button')
       const img=add(b,'img')
       img.alt=''
@@ -84,7 +80,8 @@ if(document.querySelector('#media')){
         caption.textContent=label(item)
         dialog.showModal()
       }
-    })
+      })
+    }
   }
   if(c.video) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
 }
@@ -125,3 +122,62 @@ more.addEventListener('keydown',event=>{
     more.querySelector('summary').focus()
   }
 })
+
+const requests={
+  general:[['Contacter NEUROKAM','Bonjour NEUROKAM, je souhaite échanger avec votre équipe au sujet du projet.'],['Contact NEUROKAM','Hello NEUROKAM, I would like to speak with your team about the project.']],
+  pro:[['Proposer un partenariat','Bonjour NEUROKAM, je souhaite vous présenter une proposition de partenariat. Pourrions-nous en discuter ?'],['Propose a partnership','Hello NEUROKAM, I would like to discuss a partnership proposal with your team.']],
+  demo:[['Demander une démonstration du prototype','Bonjour NEUROKAM, serait-il possible de découvrir le prototype mobile lors d’une démonstration ?'],['Request a prototype demonstration','Hello NEUROKAM, could we arrange a demonstration of the mobile prototype?']],
+  benevole:[['Devenir bénévole','Bonjour NEUROKAM, je souhaite contribuer au programme multilingue. Voici ma langue et mes disponibilités.'],['Volunteer','Hello NEUROKAM, I would like to volunteer for the multilingual programme. Here are my language and availability.']],
+  info:[['Demander des informations institutionnelles','Bonjour NEUROKAM, pourriez-vous me transmettre une présentation institutionnelle et les priorités du pilote ?'],['Request institutional information','Hello NEUROKAM, could you share an institutional overview and the priorities for the pilot?']]
+}
+document.querySelectorAll('[data-requests]').forEach(box=>{
+  for(const key of box.dataset.requests.split(' ')){
+    const [title,message]=requests[key][fr?0:1]
+    const card=add(box,'article')
+    card.id=key
+    add(card,box.closest('#contact')?'h3':'h2',title)
+    const email=button(card,fr?'Courriel':'Email','mailto:'+c.email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(message))
+    const wa=button(card,'WhatsApp','https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(message))
+    for(const a of [email,wa]) a.setAttribute('aria-label',a.textContent+' · '+title)
+  }
+})
+const icons={
+  facebook:'M14 22V13H17L18 9H14V7Q14 5 16 5H18V2H14Q10 2 10 7V9H7V13H10V22Z',
+  linkedin:'M2 8H6V22H2ZM2 2H6V6H2ZM9 8H13V10Q22 3 22 14V22H18V14Q18 9 13 14V22H9Z',
+  youtube:'M3 5Q12 3 21 5Q24 12 21 19Q12 21 3 19Q0 12 3 5M10 8V16L16 12Z'
+}
+document.querySelectorAll('.coord').forEach(box=>{
+  box.replaceChildren()
+  for(const [text,url] of [[c.email,'mailto:'+c.email],[c.telephone,'tel:'+c.telephone.replaceAll(' ','')],['WhatsApp','https://wa.me/'+c.whatsapp],[new URL(c.site).hostname,c.site]]){
+    add(box,'a',text).href=url
+  }
+  for(const r of c.reseaux){
+    if(!r.nom || !r.url?.startsWith('https://')) continue
+    const a=add(box,'a',r.nom)
+    a.href=r.url
+    const path=icons[r.nom.toLowerCase()]
+    if(path) a.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="'+path+'"/></svg>')
+    else a.append(' ↗')
+  }
+})
+document.querySelectorAll('.city').forEach(x=>x.textContent=c.ville)
+const lead=document.querySelector('.lead')
+if(lead){
+  lead.querySelector('h2').textContent=c.promoteur.nom
+  lead.querySelector('p').textContent=label(c.promoteur)
+  if(c.promoteur.photo) {
+    const img=add(lead,'img')
+    img.alt=c.promoteur.nom
+    img.src=asset(c.promoteur.photo)
+  }
+}
+document.querySelectorAll('.metrics strong').forEach((el,i)=>{
+  el.textContent=c.objectifs[['contenus','audio','langues','videos','exercices','testeurs','professionnels','structures','rapports'][i]]
+})
+if(document.getElementById('documents') && Object.values(c.catalogue).every(Boolean)){
+  const wrap=block('documents',fr?'Catalogue institutionnel':'Institutional catalogue')
+  button(wrap,fr?'Lire en ligne':'Read online',asset(label(c.catalogue)))
+  for(const [name,file] of [['Français · PDF',c.catalogue.pdfFr],['English · PDF',c.catalogue.pdfEn]]){
+    button(wrap,name,asset(file)).download=''
+  }
+}

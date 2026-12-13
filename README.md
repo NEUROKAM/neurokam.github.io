@@ -12,19 +12,30 @@ Site statique bilingue pour GitHub Pages, sans compilation, API payante ni base 
 6. Tester avec Code → Download ZIP, décompresser puis ouvrir index.html. Pour les tests complets, lancer python3 -m http.server 8000 dans le dossier et ouvrir http://localhost:8000/. Vérifier navigation clavier, smartphone, liens, bascule FR/EN, contraste, téléchargements et consentements.
 7. Ouvrir une pull request vers main. Attendre la validation du promoteur. Après accord, Merge pull request → Confirm merge. Vérifier Actions → pages build and deployment puis https://neurokam.github.io/ et /en/. Pour annuler une fusion, utiliser Revert et valider la nouvelle pull request.
 
-## Fichier assets/contenus.js
+## Modifier assets/contenus.js
 
-Conserver les guillemets et virgules. Dans chaque liste vide [], insérer des objets séparés par une virgule. Les exemples sont des modèles à compléter hors production. Garder les champs vides tant que les ressources manquent. Les fichiers sont relatifs à assets/. Les liens doivent être des URL HTTPS vérifiées.
+Sur GitHub, ouvrir assets → contenus.js → crayon sur une branche dédiée. Remplacer uniquement les valeurs entre guillemets. Garder les virgules et les crochets. Cliquer sur Commit changes. Les listes vides sont masquées. Pour plusieurs éléments, séparer les objets par une virgule. Les chemins sont relatifs à assets/. Les contenus sont publics dès leur envoi sur GitHub.
 
-- email : adresse officielle seule. whatsapp : numéro professionnel au format international, chiffres seuls. reseaux : objets {nom:"Nom", url:"URL"}.
-- formulaire : URL du formulaire bénévole externe. Vérifier l’accès public, l’information sur la confidentialité et ne demander aucune donnée de santé. Une fois renseigné, le lien remplace le message de fermeture.
-- captures : {file:"module.webp", fr:"Description précise du module", en:"Specific module description"}. Légende bilingue et agrandissement automatiques. video : URL de démonstration sous-titrée.
-- profils : {nom:"Nom autorisé", photo:"portrait.webp", fr:"Rôle et biographie", en:"Role and biography", url:"URL"}. Photo et lien professionnel facultatifs.
-- actualites : {date:"AAAA-MM-JJ", fr:"Information vérifiée", en:"Verified news", url:"URL"}. Lien facultatif. Placer la plus récente en premier.
-- documents : {file:"catalogue.pdf", fr:"Catalogue (PDF)", en:"Catalogue (PDF)"}. Ajouter de même fiche technique, note conceptuelle, présentation institutionnelle et rapports. Tester chaque fichier. La rubrique apparaît dans partenaires.html.
+- email, telephone (préfixe + et espaces), whatsapp (chiffres seuls avec indicatif), ville et site pilotent les liens. Modifier aussi les textes de secours des pieds de page HTML si ces données changent, pour les lecteurs sans JavaScript. En cas de changement de domaine, mettre à jour sitemap, robots et métadonnées.
+- reseaux : insérer dans [] un objet {nom:"LinkedIn", url:"URL HTTPS officielle"}. Facebook, LinkedIn et YouTube ont une icône automatique. Les autres liens utilisent une flèche.
+- formulaire : saisir le lien HTTPS officiel après vérification de sa confidentialité. Les contacts directs restent accessibles. Ne jamais demander de dossier médical.
+- promoteur : photo contient le nom du portrait professionnel autorisé dans assets/. Les champs fr et en contiennent la biographie. Pour les autres membres, profils accepte {nom:"Nom autorisé", photo:"portrait.webp", fr:"Rôle et biographie", en:"Role and biography", url:"URL professionnelle"}. Photo et lien facultatifs.
+- actualites : {date:"AAAA-MM-JJ", fr:"Information vérifiée", en:"Verified news", url:"URL officielle"}. Lien facultatif. Mettre la plus récente en premier.
+- objectifs : changer les valeurs numériques sans guillemets. Les cibles sont prévisionnelles. Tenir à jour les textes statiques de secours dans impact.html et en/impact.html ainsi que la date de revue.
+- documents : {file:"fiche.pdf", fr:"Fiche technique (PDF)", en:"Technical brief (PDF)"}. Tester le téléchargement dans les deux langues avant fusion.
 
-Les documents, profils, actualités, contacts, vidéo et captures sont générés uniquement si renseignés et si JavaScript fonctionne. Le contenu éditorial reste lisible sans JavaScript. Les modèles de contact sont copiés localement. Aucun message envoyé par le site.
+## Ressources mobiles nécessaires
 
-## Validation avant publication
+1. Fournir logo-officiel.svg ou logo-officiel.png transparent, idéalement 1024 × 1024 ou plus, icône de l’application et déclinaisons sur fonds clair et sombre. Fournir la charte (couleurs, polices avec licence, icônes) ou les fichiers de thème. Pour la couverture, exporter une copie PNG fidèle dans assets/logo-officiel.png. Remplacer ensuite les favicons vides, intégrer le logo aux en-têtes et pieds de page et adapter assets/share.jpg et les métadonnées. Aucun symbole provisoire ne doit être réintroduit.
+2. Fournir les captures PNG originales du prototype 2.0 sans cadre, en résolution native, sans données personnelles ni notifications. Indiquer module, version, langue et fonction réellement disponible. Autre possibilité, donner accès au dépôt mobile avec branche, instructions de lancement et données de démonstration anonymes. Ne pas fournir de clé privée.
+3. Convertir les captures en WebP sans perte si le résultat est plus léger, par exemple avec cwebp -lossless accueil.png -o accueil.webp. Vérifier les textes à taille réelle. Dans captures, ajouter un objet par écran, par exemple {theme:"accueil", file:"accueil.webp", fr:"Légende vérifiée", en:"Verified caption"}. Clés possibles : accueil, prevention, avc, epilepsie, aidants, readaptation, inclusion, langues, horsligne, autres. Les commentaires sont dans assets/site.js. Les faire valider avec les captures. Réviser prototype.html dans les deux langues pour préciser les fonctions confirmées. video accepte une URL de démonstration sous-titrée.
 
-Faire relire les textes de santé et les traductions. Compléter le statut de l’éditeur, les mentions légales et la politique de confidentialité avec un conseil compétent, notamment avant l’ouverture de tout formulaire externe. Ne publier aucune donnée de patient. Le symbole est provisoire. Les images soins.webp, soins-mobile.webp et share.jpg sont issues du même visuel généré par IA avec personnages fictifs.
+## Catalogue bilingue
+
+La source outils/catalogue.py réutilise les textes du site. Ne pas mettre d’épreuve dans le dépôt. Prévoir Python, Playwright et Chromium. Depuis la racine, lancer python3 -m http.server 8081 --bind 127.0.0.1 puis, dans un second terminal, python3 outils/catalogue.py ../epreuves --epreuve. Les deux HTML et PDF de contrôle restent hors du site.
+
+Après intégration du logo et des captures validées, lancer python3 outils/catalogue.py ../final sans option. Le catalogue présente les trois premières captures. Vérifier la couverture, les légendes, les sauts de page et la date de revue. Après validation du promoteur uniquement, déposer les quatre fichiers dans assets/ puis remplir catalogue avec fr et en pour les noms HTML, pdfFr et pdfEn pour les noms PDF. Les liens apparaissent sur la page Partenariats lorsque les quatre valeurs sont présentes.
+
+## Limites
+
+Les composants dynamiques nécessitent JavaScript. Les messages s’ouvrent dans la messagerie du visiteur et restent sous son contrôle. Vérifier les mentions légales avec un professionnel. Le visuel d’accueil et l’image de partage sont des illustrations générées par IA avec personnages fictifs. Ils ne représentent aucun membre de l’équipe.
