@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEUROKAM | Community neurology in Burkina Faso</title>
-<meta name="description" content="Founded in Bobo-Dioulasso, NEUROKAM is an African digital health initiative supporting patients and families in preventing neurological conditions.">
+<title>Community neurology in Burkina Faso | NEUROKAM</title>
+<meta name="description" content="Explore the NEUROKAM mobile prototype and pilot preparations in Bobo-Dioulasso.">
 <link rel="canonical" href="https://neurokam.github.io/en/">
 <link rel="alternate" hreflang="fr" href="https://neurokam.github.io/">
 <link rel="alternate" hreflang="en" href="https://neurokam.github.io/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NEUROKAM | Community neurology in Burkina Faso">
-<meta property="og:description" content="Founded in Bobo-Dioulasso, NEUROKAM is an African digital health initiative supporting patients and families in preventing neurological conditions.">
+<meta property="og:title" content="Community neurology in Burkina Faso | NEUROKAM">
+<meta property="og:description" content="Explore the NEUROKAM mobile prototype and pilot preparations in Bobo-Dioulasso.">
 <meta property="og:url" content="https://neurokam.github.io/en/">
 <meta property="og:image" content="https://neurokam.github.io/assets/share.jpg">
 <link rel="icon" href="../assets/logo.svg">
 <link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/contenus.js">
+</script>
 <script defer src="../assets/site.js">
 </script>
 </head>
@@ -22,41 +24,74 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="wrap">
-<a class="brand" href="#top">
+<a class="brand" href="index.html">
 <img width="46" height="46" src="../assets/logo.svg" alt="">NEUROKAM</a>
 <nav id="nav">
-<a class="" href="#apropos">About us</a>
-<a class="" href="#domaines">Focus areas</a>
-<a class="" href="#app">The app</a>
-<a class="" href="#equipe">Team</a>
-<a class="" href="#partenaires">Partnerships</a>
-<a class="mobile" href="#contact">Contact</a></nav>
+<a class="" href="projet.html">Project</a>
+<a class="" href="prototype.html">Prototype</a>
+<a class="" href="science.html">Science</a>
+<a class="" href="impact.html">Impact</a>
+<a class="" href="partenaires.html">Partnerships</a>
+<a class="mobile" href="contact.html">Contact</a>
+<details class="more">
+<summary>More</summary>
+<div>
+<a class="" href="equipe.html">Team</a>
+<a class="" href="langues.html">Local languages</a>
+</div>
+</details>
+</nav>
 <a class="lang" href="../index.html" lang="fr" aria-label="Français">
 <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6">
 <circle cx="10" cy="10" r="9"/>
 <ellipse cx="10" cy="10" rx="4" ry="9"/>
 <path d="M1 10H19"/>
 </svg>FR</a>
-<a class="btn" href="#contact">Contact us</a>
+<a class="btn" href="contact.html">Contact</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
 </div>
 </header>
 <main id="main">
+
 <div class="hero">
-<img src="../assets/soins.webp" fetchpriority="high" alt="Fictional illustration of a consultation">
+<img src="../assets/soins.webp" srcset="../assets/soins-mobile.webp 680w, ../assets/soins.webp 1260w" sizes="(max-width:840px) 100vw, 61vw" fetchpriority="high" alt="Fictional illustration of a consultation">
 <div class="wrap">
 <small>Community neurology</small>
 <h1>Neurology for<br>everyone,<br>
 <em>everywhere.</em>
 </h1>
-<p>From Burkina Faso, NEUROKAM uses digital tools to support prevention, patients and caregivers.</p>
+<p>In Bobo-Dioulasso, NEUROKAM is developing an app to help families prevent neurological conditions and care for loved ones.</p>
+<strong>Prototype built · Pilot in preparation</strong>
 <div class="actions">
-<a class="btn" href="#app">Explore the app <span>→</span>
-</a>
-<a class="btn ghost" href="#partenaires">Partner with us</a>
+<a class="btn" href="prototype.html">Explore prototype →</a>
+<a class="btn ghost" href="partenaires.html">Partner with us</a>
 </div>
 </div>
 </div>
+<section class="four" id="stade">
+<div class="wrap">
+<h2>Our development stage</h2>
+<div class="grid">
+<article>
+<h3>Completed</h3>
+<p>A first mobile prototype exists. Seven neurology residents form the core team.</p>
+</article>
+<article>
+<h3>In progress</h3>
+<p>We are preparing a pilot. Recruitment and timing are yet to be confirmed.</p>
+</article>
+<article>
+<h3>Goal</h3>
+<p>For version 2.0 we aim to make educational materials accessible in several languages.</p>
+</article>
+<article>
+<h3>Outlook</h3>
+<p>Testing with families should inform revisions and the decision on rollout.</p>
+</article>
+</div>
+<a class="" href="impact.html">See pilot targets →</a>
+</div>
+</section>
 <section id="domaines" class="focus">
 <div class="wrap">
 <small>Our priorities</small>
@@ -107,126 +142,8 @@
 </div>
 </div>
 </section>
-<section id="apropos" class="pale">
-<div class="wrap">
-<small>About us</small>
-<h2>An initiative born in Bobo-Dioulasso</h2>
-<p>In Burkina Faso, how can people keep learning between appointments when connectivity is limited or advice comes in an unfamiliar language? This question guides NEUROKAM, an African community digital health initiative.</p>
-<div class="grid">
-<article>
-<h3>Mission</h3>
-<p>Make neurological knowledge useful in everyday life, from prevention to rehabilitation.</p>
-</article>
-<article>
-<h3>Vision</h3>
-<p>Give every family access to understandable information wherever they live.</p>
-</article>
-<article>
-<h3>Values</h3>
-<p>Listen to families, respect their dignity and report progress transparently.</p>
-</article>
+<div id="news">
 </div>
-</div>
-</section>
-<section id="app" class="">
-<div class="wrap">
-<small>The app</small>
-<h2>A first mobile prototype</h2>
-<p>The prototype exists. For version 2.0 we plan to bring together prevention guides, audio explanations and practical support for families. The app does not replace a medical consultation.</p>
-<div id="gallery">
-<h3>Prototype gallery</h3>
-<p>Authentic screenshots will appear here after review.</p>
-</div>
-<a class="" href="#route">View roadmap →</a>
-</div>
-</section>
-<section id="innovations" class="pale">
-<div class="wrap">
-<small>Our innovations</small>
-<h2>Tools for everyday life</h2>
-<div class="grid">
-<article>
-<h3>Listen and watch</h3>
-<p>We plan audio stories and clear illustrations for people who find reading difficult.</p>
-</article>
-<article>
-<h3>Offline access</h3>
-<p>We aim to make downloaded resources available when there is no network.</p>
-</article>
-<article>
-<h3>Local context</h3>
-<p>We want to test language and everyday examples with local communities.</p>
-</article>
-</div>
-</div>
-</section>
-<section id="langues" class="dark">
-<div class="wrap">
-<small>Volunteering</small>
-<h2>Multilingual NEUROKAM</h2>
-<p>Do you speak Mooré or Fulfulde? We welcome volunteers to translate guides, review wording or record audio. Tell us your language and how you would like to help.</p>
-<a class="btn" href="#benevole">Volunteer</a>
-</div>
-</section>
-<section id="equipe" class="two">
-<div class="wrap">
-<small>Team</small>
-<h2>Our team</h2>
-<div class="grid">
-<article>
-<h3>SIAMBO Cunadi Klay Romi</h3>
-<p>NEUROKAM project lead and neurology resident.</p>
-</article>
-<article>
-<h3>Core team</h3>
-<p>Seven neurology residents make up the core team.</p>
-</article>
-</div>
-</div>
-</section>
-<section id="impact" class="pale">
-<div class="wrap">
-<small>Social impact</small>
-<h2>How will we measure progress?</h2>
-<p>For patients, caregivers and people with disabilities, we aim to improve recognition of warning signs and access to resources. The pilot should measure understanding before and after reading, resource views by language and reported ease of use. No results are available yet.</p>
-</div>
-</section>
-<section id="route" class="">
-<div class="wrap">
-<small>Roadmap</small>
-<h2>From prototype to field testing</h2>
-<ol>
-<li>Completed · First mobile prototype</li>
-<li>Planned · Version 2.0 development</li>
-<li>Planned · Pilot testing with users</li>
-<li>Under consideration · Rollout based on pilot feedback</li>
-</ol>
-</div>
-</section>
-<section id="partenaires" class="dark">
-<div class="wrap">
-<small>Partnerships</small>
-<h2>Work with us</h2>
-<p>NGOs, foundations, institutions, pharmaceutical companies, investors and technical partners can propose a pilot site, accessibility expertise or development support. Describe your organisation and the proposed collaboration.</p>
-<a class="btn" href="#pro">Propose a partnership</a>
-</div>
-</section>
-<section id="documentation" class="two">
-<div class="wrap">
-<small>Documentation</small>
-<h2>Resources and news</h2>
-<div class="grid">
-<article>
-<h3>Documentation</h3>
-<p>Catalogues, technical sheets, public reports and demonstration videos will appear here after approval.</p>
-</article>
-<article>
-<h3>News</h3>
-<p>NEUROKAM has built a first mobile prototype. The next planned step is version 2.0.</p>
-</article>
-</div>
-</div>
-</section>
 <section id="faq" class="pale">
 <div class="wrap">
 <small>FAQ</small>
@@ -245,54 +162,25 @@
 </details>
 </div>
 </section>
-<section id="contact" class="">
-<div class="wrap">
-<small>Contact</small>
-<h2>Prepare a message</h2>
-<p>Official contact details and social links will be added once confirmed. You can copy a template in the meantime. No message is sent. Do not include personal health information.</p>
-<details id="general">
-<summary>General enquiry</summary>
-<p>Hello NEUROKAM, I would like to learn more about…</p>
-<button class="copy btn">Copy template</button>
-<span role="status">
-</span>
-</details>
-<details id="pro">
-<summary>Partnerships</summary>
-<p>Hello NEUROKAM, I represent… We would like to collaborate on…</p>
-<button class="copy btn">Copy template</button>
-<span role="status">
-</span>
-</details>
-<details id="benevole">
-<summary>Volunteer</summary>
-<p>Hello NEUROKAM, I speak… I would like to support the multilingual programme by…</p>
-<button class="copy btn">Copy template</button>
-<span role="status">
-</span>
-</details>
-</div>
-</section>
 </main>
 <footer>
 <div class="wrap">
-<a class="brand" href="#top">
+<a class="brand" href="index.html">
 <img width="46" height="46" src="../assets/logo.svg" alt="">NEUROKAM</a>
 <div class="links">
-<a class="" href="#apropos">About us</a>
-<a class="" href="#domaines">Focus areas</a>
-<a class="" href="#app">The app</a>
-<a class="" href="#equipe">Team</a>
-<a class="" href="#partenaires">Partnerships</a>
-<a class="" href="#innovations">Innovations</a>
-<a class="" href="#langues">Volunteer</a>
-<a class="" href="#impact">Impact</a>
-<a class="" href="#route">Roadmap</a>
-<a class="" href="#documentation">News & documentation</a>
-<a class="" href="#faq">FAQ</a>
-<a class="" href="#contact">Contact</a>
+<a class="" href="projet.html">Project</a>
+<a class="" href="prototype.html">Prototype</a>
+<a class="" href="equipe.html">Team</a>
+<a class="" href="science.html">Science</a>
+<a class="" href="langues.html">Local languages</a>
+<a class="" href="impact.html">Impact</a>
+<a class="" href="partenaires.html">Partnerships</a>
+<a class="" href="contact.html">Contact</a>
+<a class="" href="mentions.html">Legal notice</a>
+<a class="" href="confidentialite.html">Privacy</a>
+<a class="" href="avertissement.html">Medical disclaimer</a>
 </div>
-<p>Bobo-Dioulasso · Burkina Faso<br>AI-generated cover image. People depicted are fictional.</p>
+<p>Bobo-Dioulasso · Burkina Faso<br>AI-generated illustration of fictional people.</p>
 </div>
 </footer>
 </body>
