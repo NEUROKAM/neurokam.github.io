@@ -1,0 +1,100 @@
+{
+  "fr": {
+    "prevention": {
+      "probleme": "Face à un signe inhabituel, les familles peuvent hésiter à demander de l’aide.",
+      "details": {
+        "Objectif et publics": "Aider le grand public à reconnaître les signes d’alerte d’un AVC et à discuter des facteurs de risque avec un soignant.",
+        "Activités et avancement": "Fiches AVC dans la bêta. Nous souhaitons tester des ateliers de sensibilisation.",
+        "Collaboration et parrainage": "Des centres de santé pourraient relire les messages et une institution financer les supports des ateliers."
+      }
+    },
+    "education": {
+      "probleme": "Les préjugés autour de l’épilepsie peuvent isoler les patients.",
+      "details": {
+        "Objectif et publics": "Donner aux patients, aux aidants et aux associations des mots simples pour parler des crises.",
+        "Activités et avancement": "Fiches illustrées dans la bêta. Des échanges en petits groupes sont envisagés.",
+        "Collaboration et parrainage": "Les associations pourraient tester les exemples et un partenaire parrainer la production des illustrations."
+      }
+    },
+    "readaptation": {
+      "probleme": "Après un AVC, les proches ont parfois du mal à suivre les consignes au domicile.",
+      "details": {
+        "Objectif et publics": "Aider les patients et les aidants à préparer leurs questions. Ces contenus ne remplacent pas une prise en charge personnalisée par un professionnel qualifié.",
+        "Activités et avancement": "Des rubriques d’exercices existent dans la bêta. Des vidéos explicatives sont envisagées.",
+        "Collaboration et parrainage": "Nous recherchons des professionnels de la réadaptation pour la relecture et un appui institutionnel pour la production vidéo."
+      }
+    },
+    "inclusion": {
+      "probleme": "Un texte dense peut exclure les personnes âgées, en situation de handicap ou peu à l’aise avec la lecture.",
+      "details": {
+        "Objectif et publics": "Faciliter la lecture et le repérage dans les contenus grâce à des formats adaptables.",
+        "Activités et avancement": "Le thème et la taille du texte sont réglables dans la bêta. Des essais de lecture accompagnée sont prévus.",
+        "Collaboration et parrainage": "Des associations pourraient organiser les essais et des institutions soutenir l’adaptation des supports."
+      }
+    },
+    "langues": {
+      "probleme": "La langue de consultation diffère parfois de celle que les familles parlent à la maison.",
+      "details": {
+        "Objectif et publics": "Permettre aux familles de lire ou écouter les messages dans leur langue.",
+        "Activités et avancement": "Français disponible. Traduction et enregistrement à préparer.",
+        "Collaboration et parrainage": "Nous recherchons des locuteurs et des partenaires pour parrainer la relecture et les séances audio."
+      }
+    },
+    "phases": {
+      "Conception · réalisée": "Besoins identifiés, projet structuré et prototype développé.",
+      "Consolidation · en cours": "Améliorer la bêta, les contenus, les langues et l’accessibilité.",
+      "Pilote · en préparation": "Recruter des testeurs et soignants, observer les usages, recueillir les retours et corriger.",
+      "Déploiement · envisagé": "Élargir les activités communautaires, les collaborations, les langues et les fonctionnalités.",
+      "Expansion · perspective": "Étudier une extension nationale puis des coopérations régionales, africaines et internationales."
+    }
+  },
+  "en": {
+    "prevention": {
+      "probleme": "Families may hesitate to seek help when unusual symptoms appear.",
+      "details": {
+        "Aim and audience": "Help the public recognise stroke warning signs and discuss risk factors with a clinician.",
+        "Activities and progress": "The beta includes stroke guides. We plan to test community workshops.",
+        "Collaboration and sponsorship": "Health centres could review messages and institutions could sponsor workshop materials."
+      }
+    },
+    "education": {
+      "probleme": "Stigma around epilepsy can leave people feeling isolated.",
+      "details": {
+        "Aim and audience": "Give patients, caregivers and community groups plain language to discuss seizures.",
+        "Activities and progress": "The beta includes illustrated guides. Small group discussions are planned.",
+        "Collaboration and sponsorship": "Associations could test examples and a partner could sponsor illustrations."
+      }
+    },
+    "readaptation": {
+      "probleme": "After a stroke, families may struggle to follow instructions at home.",
+      "details": {
+        "Aim and audience": "Help patients and caregivers prepare questions. These materials cannot replace individual care from a qualified professional.",
+        "Activities and progress": "The beta includes exercise sections. Explanatory videos are planned.",
+        "Collaboration and sponsorship": "We seek rehabilitation professionals to review materials and institutional support for video production."
+      }
+    },
+    "inclusion": {
+      "probleme": "Dense text can exclude older adults, people with disabilities and readers with limited literacy.",
+      "details": {
+        "Aim and audience": "Make resources easier to read and navigate through adaptable formats.",
+        "Activities and progress": "The beta offers theme and text size settings. We plan to test guided reading sessions.",
+        "Collaboration and sponsorship": "Associations could facilitate trials and institutions could fund accessible formats."
+      }
+    },
+    "langues": {
+      "probleme": "Families may speak a different language at home than during medical appointments.",
+      "details": {
+        "Aim and audience": "Let families read or hear messages in their own language.",
+        "Activities and progress": "French is available. Translation and recording are planned.",
+        "Collaboration and sponsorship": "We welcome speakers and sponsors for language review and recording sessions."
+      }
+    },
+    "phases": {
+      "Design · completed": "Needs identified, project structured and prototype developed.",
+      "Consolidation · ongoing": "Improve the beta, content, languages and accessibility.",
+      "Pilot · in preparation": "Recruit testers and clinicians, assess usability, gather feedback and make corrections.",
+      "Rollout · proposed": "Expand community activities, collaborations, languages and features.",
+      "Expansion · potential": "Explore national rollout, regional partnerships and African and international cooperation."
+    }
+  }
+}
