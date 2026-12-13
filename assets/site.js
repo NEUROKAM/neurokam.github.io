@@ -92,6 +92,8 @@ if(document.querySelector('#media')){
         const b=add(gallery,'button')
         const img=add(b,'img')
         img.alt=''
+        img.width=720
+        img.height=1440
         img.loading='lazy'
         img.src=asset(item.file)
         add(b,'span',label(item)+' ↗')
@@ -238,7 +240,7 @@ if(document.getElementById('documents') && Object.values(c.catalogue).every(loca
   button(wrap,fr?'Lire en ligne':'Read online',asset(label(c.catalogue)))
   for(const [name,file] of [['Français · PDF',c.catalogue.pdfFr],['English · PDF',c.catalogue.pdfEn]]){
     const row=add(wrap,'div')
-    add(row,'p',name+' · v3.0 · 2026-12-13 · '+(file===c.catalogue.pdfFr?'1470':'1466')+' KiB')
+    add(row,'p',name+' · v3.1 · 2026-12-13 · '+(file===c.catalogue.pdfFr?'1469':'1466')+' KiB')
     button(row,fr?'Consulter '+name:'View '+name,asset(file))
     button(row,(fr?'Télécharger ':'Download ')+name,asset(file)).download=''
   }

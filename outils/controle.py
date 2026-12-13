@@ -87,3 +87,19 @@ for lang in ['fr','en']:
     for kind in ['media-kit','investisseurs','catalogue']:
         data=Path(f'assets/{kind}-{lang}.pdf').read_bytes()
         assert data.startswith(b'%PDF') and data.strip().endswith(b'%%EOF')
+
+# Conserver l’édition identique pour les deux langues, y compris les catalogues.
+for path in paths:
+    raw = path.read_text()
+    assert '3.1' in raw and '3.0' not in raw, path
+    if path.name=='404.html' or path.parent.name=='assets':
+        continue
+    footer = raw.split('<footer>')[1].split('</footer>')[0]
+    template = (path.parent/'index.html').read_text().split('<footer>')[1].split('</footer>')[0]
+    assert footer.replace('aria-current="page" ','') == template, path
+    assert 'Version 3.1' in footer, path
+    if path.name=='prototype.html':
+        assert 'class="phones" href="#media"' in raw
+    if path.name=='index.html':
+        assert '<blockquote>' in raw and 'href="promoteur.html"' in raw
+assert 'v3.0' not in Path('assets/site.js').read_text()
