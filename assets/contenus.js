@@ -12,6 +12,7 @@ const contenus = {
     en: 'A neurology resident in Bobo-Dioulasso, he leads NEUROKAM to bring neurology closer to families. His commitment to digital health starts with a practical question. How can patients and caregivers find prevention advice they understand after a consultation? His aim is to adapt materials to the languages, everyday practices and connectivity constraints of African communities.'
   },
   profils: [], actualites: [], documents: [],
+  partenaires: [], observations: [], projections: [],
   captures: [
   {
     "file": "ecrans/accueil.webp",

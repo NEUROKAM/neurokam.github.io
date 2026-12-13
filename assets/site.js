@@ -14,6 +14,11 @@ const fr = document.documentElement.lang==='fr'
 document.documentElement.classList.add('js')
 const c=contenus
 const label=item=>fr?item.fr:item.en
+const https=url=>{
+  try{return new URL(url).protocol==='https:'}catch{return false}
+}
+const local=file=>typeof file==='string' && /^[a-z0-9][a-z0-9_./-]*$/i.test(file) && !file.includes('..')
+const translated=item=>Boolean(item?.fr?.trim() && item?.en?.trim())
 const asset=file=>new URL(file,document.querySelector('script').src).href
 function add(parent,tag,text){
   const el=document.createElement(tag)
@@ -34,7 +39,7 @@ function button(el,text,url){
   a.className='btn'
   return a
 }
-if(c.formulaire && document.querySelector('#apply')){
+if(https(c.formulaire) && document.querySelector('#apply')){
   const el=document.querySelector('#apply')
   el.replaceChildren()
   button(el,fr?'Candidater sur le formulaire externe':'Apply on the external form',c.formulaire)
@@ -102,12 +107,12 @@ if(document.querySelector('#media')){
       }
     }
   }
-  if(c.video) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
+  if(https(c.video)) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
 }
 for(const [id,title,list] of [
-  ['news',fr?'Actualités':'News',c.actualites],
-  ['profiles',fr?'L’équipe en détail':'Team profiles',c.profils],
-  ['documents',fr?'Centre de documentation':'Document centre',c.documents]
+  ['news',fr?'Actualités':'News',c.actualites.filter(i=>i.publie===true && i.date && translated(i) && (i.type!=='partenariat'||i.confirme===true))],
+  ['profiles',fr?'L’équipe en détail':'Team profiles',c.profils.filter(i=>i.autorise===true && i.nom && translated(i))],
+  ['documents',fr?'Centre de documentation':'Document centre',c.documents.filter(i=>i.autorise===true && i.finalise===true && local(i.file) && translated(i))]
 ]){
   if(!list.length||!document.getElementById(id)) continue
   const grid=add(block(id,title),'div')
@@ -118,15 +123,16 @@ for(const [id,title,list] of [
       button(card,label(item),asset(item.file)).download=''
       continue
     }
-    if(item.photo){
+    if(local(item.photo)){
       const img=add(card,'img')
       img.src=asset(item.photo)
       img.alt=''
       img.loading='lazy'
     }
+    if(id==='news' && item.sponsor) add(card,'small',(fr?'Soutenu par ':'Supported by ')+item.sponsor)
     add(card,'h3',item.nom||item.date)
     add(card,'p',label(item))
-    if(item.url) button(card,fr?'En savoir plus':'Learn more',item.url)
+    if(https(item.url)) button(card,fr?'En savoir plus':'Learn more',item.url)
   }
 }
 const more=document.querySelector('.more')
@@ -143,12 +149,17 @@ more.addEventListener('keydown',event=>{
 })
 
 const requests={
+  kit:[['Demander le Media Kit','Bonjour NEUROKAM, je souhaite recevoir le Media Kit 2027 pour mon organisation. Pourriez-vous me préciser les modalités de transmission ?'],['Request the Media Kit','Hello NEUROKAM, I would like to request the 2027 Media Kit for my organisation. Could you explain how to obtain it?']],
   general:[['Contacter NEUROKAM','Bonjour NEUROKAM, je souhaite échanger avec votre équipe au sujet du projet.'],['Contact NEUROKAM','Hello NEUROKAM, I would like to speak with your team about the project.']],
-  pro:[['Proposer un partenariat','Bonjour NEUROKAM, je souhaite vous présenter une proposition de partenariat. Pourrions-nous en discuter ?'],['Propose a partnership','Hello NEUROKAM, I would like to discuss a partnership proposal with your team.']],
+  pro:[['Demander une proposition de partenariat','Bonjour NEUROKAM, je souhaite recevoir une proposition de partenariat adaptée à mon organisation. Pourrions-nous échanger sur nos objectifs ?'],['Request a partnership proposal','Hello NEUROKAM, I would like a partnership proposal tailored to my organisation. Could we discuss our goals?']],
   demo:[['Demander une démonstration du prototype','Bonjour NEUROKAM, serait-il possible de découvrir le prototype mobile lors d’une démonstration ?'],['Request a prototype demonstration','Hello NEUROKAM, could we arrange a demonstration of the mobile prototype?']],
   benevole:[['Devenir bénévole','Bonjour NEUROKAM, je souhaite contribuer au programme multilingue. Voici ma langue et mes disponibilités.'],['Volunteer','Hello NEUROKAM, I would like to volunteer for the multilingual programme. Here are my language and availability.']],
   info:[['Demander des informations institutionnelles','Bonjour NEUROKAM, pourriez-vous me transmettre une présentation institutionnelle et les priorités du pilote ?'],['Request institutional information','Hello NEUROKAM, could you share an institutional overview and the priorities for the pilot?']]
 }
+document.querySelectorAll('[data-request]').forEach(a=>{
+  const [title,body]=requests[a.dataset.request][fr?0:1]
+  a.href='mailto:'+c.email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)
+})
 document.querySelectorAll('[data-requests]').forEach(box=>{
   for(const key of box.dataset.requests.split(' ')){
     const [title,message]=requests[key][fr?0:1]
@@ -171,7 +182,7 @@ document.querySelectorAll('.coord').forEach(box=>{
     add(box,'a',text).href=url
   }
   for(const r of c.reseaux){
-    if(!r.nom || !r.url?.startsWith('https://')) continue
+    if(!r.nom || !https(r.url)) continue
     const a=add(box,'a',r.nom)
     a.href=r.url
     const path=icons[r.nom.toLowerCase()]
@@ -184,7 +195,7 @@ const lead=document.querySelector('.lead')
 if(lead){
   lead.querySelector('h2').textContent=c.promoteur.nom
   lead.querySelector('p').textContent=label(c.promoteur)
-  if(c.promoteur.photo) {
+  if(local(c.promoteur.photo)) {
     const img=add(lead,'img')
     img.alt=c.promoteur.nom
     img.src=asset(c.promoteur.photo)
@@ -193,10 +204,51 @@ if(lead){
 document.querySelectorAll('.metrics strong').forEach((el,i)=>{
   el.textContent=c.objectifs[['contenus','audio','langues','videos','exercices','testeurs','professionnels','structures','rapports'][i]]
 })
-if(document.getElementById('documents') && Object.values(c.catalogue).every(Boolean)){
+if(document.getElementById('documents') && Object.values(c.catalogue).every(local)){
   const wrap=block('documents',fr?'Catalogue institutionnel':'Institutional catalogue')
   button(wrap,fr?'Lire en ligne':'Read online',asset(label(c.catalogue)))
   for(const [name,file] of [['Français · PDF',c.catalogue.pdfFr],['English · PDF',c.catalogue.pdfEn]]){
     button(wrap,name,asset(file)).download=''
   }
+}
+
+if(document.getElementById('supporters')){
+  const approved=c.partenaires.filter(i=>i.confirme===true && i.autorise===true &&
+    i.nom && i.periode && translated(i) && translated(i.programme))
+  if(approved.length){
+    const grid=add(block('supporters',fr?'Programmes soutenus':'Supported programmes'),'div')
+    grid.className='grid'
+    for(const i of approved){
+      const card=add(grid,'article')
+      if(i.logoAutorise===true && local(i.logo)){
+        const logo=add(card,'img')
+        logo.alt=''
+        logo.loading='lazy'
+        logo.src=asset(i.logo)
+      }
+      add(card,'small',fr?'Soutenu par':'Supported by')
+      add(card,'h3',i.nom)
+      add(card,'p',label(i))
+      add(card,'strong',label(i.programme))
+      add(card,'p',i.periode)
+    }
+  }
+}
+for(const id of ['observations','projections']){
+  if(!document.getElementById(id)) continue
+  const observed=id==='observations'
+  const approved=c[id].filter(i=>i.publie===true && i.verifie===true && i.periode &&
+    translated(i) && translated(i.source) && translated(i.methode))
+  if(!approved.length) continue
+  const grid=add(block(id,observed?(fr?'Résultats observés':'Observed results'):(fr?'Projections conditionnelles':'Conditional projections')),'div')
+  grid.className='grid'
+  for(const i of approved){
+    const card=add(grid,'article')
+    add(card,'h3',label(i))
+    add(card,'p',i.periode+' · '+label(i.source))
+    add(card,'p',(observed?(fr?'Méthode — ':'Method — '):(fr?'Hypothèses — ':'Assumptions — '))+label(i.methode))
+  }
+}
+if(document.getElementById('videos') && https(c.video)){
+  button(block('videos',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
 }

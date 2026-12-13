@@ -18,8 +18,6 @@ header .btn{background:var(--navy);color:white;min-height:44px;font-size:15px;pa
 .ghost{background:transparent;border-color:#adc6d0;color:white}
 .hero,.dark,footer{background:var(--navy);color:white}
 .hero{position:relative;isolation:isolate}
-.hero img,.hero:before{position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;object-position:52% 45%;z-index:-2}
-.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,var(--navy),#061f37cc 13%,#061f3700 44%)}
 .hero .wrap{padding:clamp(60px,6vw,105px) 0;animation:appear .65s ease-out}
 @keyframes appear{from{opacity:.2;transform:translateY(10px)}}
 small{display:flex;align-items:center;gap:12px;color:var(--green);font-size:13px;letter-spacing:2px;font-weight:750;text-transform:uppercase}
@@ -63,12 +61,9 @@ nav{order:5;flex-wrap:wrap;padding:20px;width:100%;background:white}
 .js nav.open{display:grid}
 .js #menu{display:block;border:none;background:none;color:inherit;font-size:27px;width:44px;height:48px}
 .actions .btn{padding:12px;font-size:15px}
-.hero img,.hero:before{width:56%}
 .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:840px){
-.hero img,.hero:before{width:100%;height:clamp(260px,68vw,460px);top:auto;bottom:0;object-position:50% 32%}
-.hero:before{background:linear-gradient(var(--navy),transparent 25%)}
 .hero .wrap{padding:40px 0 clamp(255px,66vw,450px)}
 .hero p{max-width:540px}
 h1{font-size:clamp(31px,9.4vw,62px)}
@@ -157,3 +152,34 @@ dialog{padding:16px;text-align:center}
 dialog img{height:auto;max-height:64vh;margin:12px auto}
 dialog p{margin:10px auto;max-width:42ch}
 dialog button{margin:3px}
+
+/* Accueil institutionnel */
+.hero.dark{background:radial-gradient(ellipse 52% 97% at 82% 68%,#027e81 0%,#084568 50%,transparent 88%),#061f37;overflow:hidden}
+.hero .wrap{display:grid;align-items:center;grid-template-columns:54% 46%;padding:64px 0}
+.hero p{max-width:50ch}
+.hero strong{max-width:100%}
+.phones{isolation:isolate;position:relative;display:block;width:100%;aspect-ratio:1}
+.phones:before,.phones:after{position:absolute;content:"";inset:2%;border:1px solid #68ead64a;border-radius:50%;z-index:-1}
+.phones:after{inset:-11%;border-style:dashed}
+.hero .phones img{position:absolute;width:44%;height:auto;top:9%;left:49%;z-index:0;border:6px solid #102535;outline:2px solid #9fb5be;border-radius:12% / 6%;box-shadow:0 24px 48px #00192e96;transform:rotate(9deg);transition:transform .35s}
+.hero .phones img+img{top:1%;left:10%;width:48%;transform:rotate(-5deg);border-radius:12% / 6%}
+.phones:hover img+img{transform:rotate(-2deg) translateY(-5px)}
+.local{background:#e8f8f5}
+.local h2{max-width:24ch}
+#supporters img{max-height:108px}
+header .more div{min-width:215px}
+header .more summary{padding:8px 0}
+[data-request]{text-align:center}
+@media(min-width:1101px) and (max-width:1240px){header .wrap,nav{gap:15px}}
+@media(max-width:1100px){
+.hero h1{font-size:4.8vw}
+.hero .wrap{padding:48px 0}
+.hero .actions{gap:10px}
+}
+@media(max-width:840px){
+.hero .wrap{display:block;padding:38px 0 44px}
+.hero h1{font-size:clamp(31px,9.4vw,58px)}
+.phones{width:min(94%,440px);margin:40px auto 0}
+.hero.dark{background:radial-gradient(ellipse 98% 48% at 65% 85%,#017c7d,transparent),#061f37}
+.hero .phones img{border-width:4px;outline-width:1px}
+}
