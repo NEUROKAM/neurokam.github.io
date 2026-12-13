@@ -10,4 +10,4 @@
 
 ## Portrait et communication 3.1
 
-La photo est visible dans la conversation. Aucun fichier source exploitable n’a été transmis à l’espace de travail. Il faut le fichier original joint comme document ou dans une archive ZIP pour préparer les formats sans modifier le visage. Les emplacements sans photo sont masqués. Le logo identifie l’initiative sur les documents et le visuel de partage. Demander validation du mot, du profil et des documents avant fusion.
+Le portrait extrait du document Word fourni a été intégré sans retouche. Seuls les dérivés destinés au site et aux publications figurent dans le dépôt. La validation du portrait reste requise avant fusion.

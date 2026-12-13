@@ -86,7 +86,9 @@ with sync_playwright() as pw:
         read('langues')
         page(get('h1'),'<p>'+get('.intro p')+'</p>'+''.join(articles()[:3]),get('main section p'))
         read('equipe')
-        page(t('Une démarche collective','A collective effort'),'<h3>'+get('.lead h2')+'</h3><p>'+get('.lead p')+'</p><h3>'+get('.collective h2')+'</h3><p>'+get('.collective p')+'</p>',t('Axes de travail · Contenus, relecture médicale, adaptation locale et préparation du pilote.','Work areas · Content, medical review, local adaptation and pilot preparation.'))
+        portrait=c['promoteur']['photo']
+        photo=('<img style="height:185px" alt="'+escape(c['promoteur']['nom'])+'" src="'+picture(portrait)+'">') if portrait else ''
+        page(t('Une démarche collective','A collective effort'),photo+'<h3>'+get('.lead h2')+'</h3><p>'+get('.lead p')+'</p><h3>'+get('.collective h2')+'</h3><p>'+get('.collective p')+'</p>',t('Axes de travail · Contenus, relecture médicale, adaptation locale et préparation du pilote.','Work areas · Content, medical review, local adaptation and pilot preparation.'))
         read('impact')
         page(get('h1'),'<p>'+get('.intro p')+'</p>'+''.join(articles()),t('L’évaluation prévue porte sur la compréhension, les usages et l’accessibilité. Aucune efficacité clinique n’est établie.','Plans focus on understanding, usage and accessibility. Clinical efficacy has not been established.'))
         page(get('#route h2'),'<p>'+get('#route p:first-of-type')+'</p><ul>'+get('.metrics')+'</ul>',get('#impact p'))
@@ -102,7 +104,7 @@ with sync_playwright() as pw:
             doc+=f'<section><header><b>NEUROKAM</b>{status}</header>{body}<footer>NEUROKAM · 3.1 · Burkina Faso <span>{n:02} / {len(pages)}</span></footer></section>'
         html=out/f'catalogue-{lang}.html'
         if web:
-            for file in ['logo-officiel.png',*{f+'.webp' for f in pictures.values()},*[item['file'] for item in c['captures'][:3]]]:
+            for file in ['logo-officiel.png',*([portrait] if portrait else []),*{f+'.webp' for f in pictures.values()},*[item['file'] for item in c['captures'][:3]]]:
                 (out/file).parent.mkdir(exist_ok=True,parents=True)
                 shutil.copyfile(root/'assets'/file,out/file)
             html.write_text(doc.replace('<img ', '<img loading="lazy" ')+'</main></body></html>')

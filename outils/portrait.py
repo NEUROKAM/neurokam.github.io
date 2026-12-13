@@ -11,7 +11,7 @@ stem='siambo-klay-romi-'
 copies=[]
 for key,width in [('thumbnail',180),('portrait',420),('founder',1000)]:
     target=folder/(stem+key+'.webp')
-    subprocess.run(['convert',str(source),'-auto-orient','-resize',str(width)+'x>','-strip','-quality','92',str(target)],check=True)
+    subprocess.run(['convert',str(source),'-auto-orient','-resize',str(width)+'x>','-strip','-define','webp:lossless=true',str(target)],check=True)
     assert target.stat().st_size<400000
     w,h=map(int,subprocess.check_output(['identify','-format','%w %h',str(target)]).split())
     copies.append((target,w,h))

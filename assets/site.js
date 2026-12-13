@@ -240,7 +240,7 @@ if(document.getElementById('documents') && Object.values(c.catalogue).every(loca
   button(wrap,fr?'Lire en ligne':'Read online',asset(label(c.catalogue)))
   for(const [name,file] of [['Français · PDF',c.catalogue.pdfFr],['English · PDF',c.catalogue.pdfEn]]){
     const row=add(wrap,'div')
-    add(row,'p',name+' · v3.1 · 2026-12-13 · '+(file===c.catalogue.pdfFr?'1469':'1466')+' KiB')
+    add(row,'p',name+' · v3.1 · 2026-12-13 · '+(file===c.catalogue.pdfFr?'1508':'1504')+' KiB')
     button(row,fr?'Consulter '+name:'View '+name,asset(file))
     button(row,(fr?'Télécharger ':'Download ')+name,asset(file)).download=''
   }
