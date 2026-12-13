@@ -84,7 +84,7 @@ with sync_playwright() as pw:
         page(t('Accompagnement et inclusion','Support and inclusion'),''.join(domains[3:]))
         page(t('Accessibilité et réseau limité','Accessibility and limited connectivity'),''.join(access))
         read('langues')
-        page(get('h1'),'<p>'+get('.intro p')+'</p>'+''.join(articles()),get('main section p'))
+        page(get('h1'),'<p>'+get('.intro p')+'</p>'+''.join(articles()[:3]),get('main section p'))
         read('equipe')
         page(t('Une démarche collective','A collective effort'),'<h3>'+get('.lead h2')+'</h3><p>'+get('.lead p')+'</p><h3>'+get('.collective h2')+'</h3><p>'+get('.collective p')+'</p>',t('Axes de travail · Contenus, relecture médicale, adaptation locale et préparation du pilote.','Work areas · Content, medical review, local adaptation and pilot preparation.'))
         read('impact')
@@ -93,13 +93,13 @@ with sync_playwright() as pw:
         read('partenaires')
         page(get('h1'),'<p>'+get('.intro p')+'</p>'+''.join('<p><b>'+x.inner_text()+'</b> · '+y.inner_text()+'</p>' for x,y in zip(a.locator('main .grid h3').all()[:6],a.locator('main .grid p').all()[:6])))
         page('Contact','<p>'+escape(c['ville'])+'</p>'+''.join('<article><a href="'+escape(x.get_attribute('href'))+'">'+escape(x.inner_text())+'</a></article>' for x in a.locator('footer .coord a').all()[:4]),t('Proposez un partenariat, demandez une démonstration ou rejoignez le programme multilingue. Ne transmettez aucune donnée médicale personnelle.','Propose a partnership, request a demonstration or join the multilingual programme. Do not send personal medical information.'))
-        status=t('ÉPREUVE · NE PAS DIFFUSER','DRAFT · DO NOT DISTRIBUTE') if draft else t('Catalogue institutionnel · 2026','Institutional catalogue · 2026')
+        status=t('ÉPREUVE · NE PAS DIFFUSER','DRAFT · DO NOT DISTRIBUTE') if draft else t('Catalogue institutionnel · 3.1 · 2026','Institutional catalogue · 3.1 · 2026')
         pictures={2:'care_savoirs',3:'care_communication',7:'comprendre_avc',8:'care_exercices',9:'accompagnement_avc',15:'care_communication'}
         for key,file in pictures.items():
             pages[key-1]=pages[key-1].replace('</h2>','</h2><img class="banner" alt="" src="'+picture(file+'.webp')+'">',1)
         doc=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEUROKAM · {status}</title><meta name="description" content="{t('Présentation illustrée de NEUROKAM, de la bêta Android et du pilote au Burkina Faso.','Illustrated overview of NEUROKAM, the Android beta and the pilot in Burkina Faso.')}"><link rel="icon" href="logo-officiel.png"><link rel="canonical" href="https://neurokam.github.io/assets/catalogue-{lang}.html"><link rel="alternate" hreflang="fr" href="https://neurokam.github.io/assets/catalogue-fr.html"><link rel="alternate" hreflang="en" href="https://neurokam.github.io/assets/catalogue-en.html"><meta property="og:title" content="NEUROKAM · {status}"><meta property="og:image" content="https://neurokam.github.io/assets/share-{lang}.jpg"><meta property="og:url" content="https://neurokam.github.io/assets/catalogue-{lang}.html"><style>{style}</style></head><body><nav><a href="{t("../index.html","../en/index.html")}">NEUROKAM</a><a href="catalogue-{t("en","fr")}.html">{t("English","Français")}</a><a download href="catalogue-{lang}.pdf">{t("Télécharger le PDF","Download PDF")}</a></nav><main>'
         for n,body in enumerate(pages,1):
-            doc+=f'<section><header><b>NEUROKAM</b>{status}</header>{body}<footer>NEUROKAM · Burkina Faso <span>{n:02} / {len(pages)}</span></footer></section>'
+            doc+=f'<section><header><b>NEUROKAM</b>{status}</header>{body}<footer>NEUROKAM · 3.1 · Burkina Faso <span>{n:02} / {len(pages)}</span></footer></section>'
         html=out/f'catalogue-{lang}.html'
         if web:
             for file in ['logo-officiel.png',*{f+'.webp' for f in pictures.values()},*[item['file'] for item in c['captures'][:3]]]:
