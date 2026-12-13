@@ -30,3 +30,7 @@ Dans assets/contenus.js, les listes vides restent invisibles. Ajouter les objets
 - **Démonstration**. video, presentation, documentation et apk acceptent des URL HTTPS. apkAutorise doit rester false jusqu’à autorisation de distribution, vérification de signature et contrôle de sécurité de la version publique.
 - **Catalogue**. Le générateur utilise Python 3.12 ou plus récent, Playwright, Chromium, ImageMagick et le serveur local indiqué dans le README. Lancer `python3 outils/catalogue.py ../export`. Vérifier les 15 pages, les liens et les images avant de copier uniquement les quatre fichiers catalogue dans assets. Actualiser la date, la version et les tailles dans site.js. Pour chaque nouvelle capture, contrôler la barre de test sur le site et dans le PDF.
 - **Publication**. Suivre DEPLOYMENT.md en conservant la validation humaine.
+
+## Éviter un mélange de versions
+
+Après toute modification de assets/site.css, assets/site.js ou assets/contenus.js, lancer `python3 outils/versions.py`. Enregistrer avec les ressources les pages HTML modifiées. Les liens utilisent les douze premiers caractères du SHA-256 de chaque fichier. Le contrôle de la demande de fusion vérifie ces références. Les anciennes pages HTML déjà en cache pourront rester visibles jusqu’à leur expiration. Pour une nouvelle édition du site, mettre à jour les mentions de version des pieds de page, les deux accueils et les deux rubriques Actualités. La version de l’application suit son propre calendrier.

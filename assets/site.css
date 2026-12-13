@@ -222,3 +222,9 @@ tr:nth-child(odd){background:var(--panel)}
 html:not(.js) nav{position:absolute;top:100%;left:0}
 html:not(.js) #menu{display:block;width:44px;height:48px;visibility:hidden}
 }
+.release,.edition{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-size:1rem}
+.release{border:1px solid #43848c;border-radius:24px;padding:6px 16px;margin-bottom:22px;text-decoration:none;background:#0b364a}
+.release:hover{background:#174e62;text-decoration:underline}
+.updates{padding:0;list-style:none;max-width:46rem}
+.updates a{display:block;padding:12px 0;border-bottom:1px solid #b4dcd4}
+@media(max-width:840px){.hero .wrap{padding-top:24px}.release{margin-bottom:16px}}

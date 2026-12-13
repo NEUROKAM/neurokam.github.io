@@ -12,3 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 outils/controle.py
       - run: python3 outils/synchroniser.py --check
+      - run: python3 outils/versions.py --check
