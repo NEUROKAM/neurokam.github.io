@@ -45,6 +45,7 @@ const themes={
   prevention:[['Prévention neurologique','Des repères concrets peuvent aider les familles à préparer leurs questions lors d’une consultation de prévention.'],['Neurological prevention','Practical guidance can help families prepare questions for a preventive care visit.']],
   avc:[['Sensibilisation aux AVC','Des mots familiers pour parler des signes d’alerte peuvent aider l’entourage à comprendre pourquoi il faut appeler les secours sans délai.'],['Stroke awareness','Familiar words for warning signs can help relatives understand why they need to contact emergency services immediately.']],
   epilepsie:[['Épilepsie','Une explication accessible des crises peut ouvrir le dialogue avec les proches et aider à combattre les préjugés.'],['Epilepsy','An accessible explanation of seizures can encourage conversations with relatives and help challenge stigma.']],
+  carnet:[['Carnet de soins','Un repère personnel peut aider à préparer les échanges avec un soignant entre les consultations.'],['Care notebook','A personal record can help people prepare for conversations with clinicians between appointments.']],
   aidants:[['Patients et aidants','Des informations partagées facilitent la préparation du retour à domicile et la répartition du soutien familial.'],['Patients and caregivers','Shared information can help families prepare for the return home and divide care tasks.']],
   readaptation:[['Réadaptation','Entre deux rendez-vous parfois éloignés, les familles ont besoin de repères pour discuter des consignes avec les soignants.'],['Rehabilitation','When appointments are far apart, families need practical prompts to discuss care instructions with professionals.']],
   inclusion:[['Inclusion et accessibilité','Adapter la lecture et les modes de consultation vise à mieux inclure les personnes en situation de handicap.'],['Inclusion and accessibility','Adapting reading and interaction options aims to include people with disabilities.']],
@@ -55,32 +56,50 @@ const themes={
 if(document.querySelector('#media')){
   if(c.captures.length){
     const box=block('media',fr?'Le prototype en images':'Inside the prototype')
+    add(box,'p',fr?'Captures de la bêta Android 2.0 en français. Sélectionnez un écran pour l’agrandir. Le numéro 15 affiché dans cette version de test peut varier selon le pays. En cas d’urgence, utilisez le numéro local des secours.':'Screenshots of the French Android 2.0 beta. Select a screen to enlarge it. The number 15 displayed in this test version may not apply in your country. In an emergency, call your local emergency services.')
     const dialog=add(box,'dialog')
     dialog.setAttribute('aria-label',fr?'Agrandissement':'Enlarged view')
     add(dialog,'button',fr?'Fermer':'Close').onclick=()=>dialog.close()
     const large=add(dialog,'img'),caption=add(dialog,'p')
+    caption.setAttribute('aria-live','polite')
+    let current=0
+    const ordered=[]
+    function show(index){
+      current=(index+ordered.length)%ordered.length
+      const item=ordered[current]
+      large.src=asset(item.file)
+      large.alt=label(item)
+      caption.textContent=(current+1)+' / '+ordered.length+' · '+label(item)
+    }
+    const topics=add(box,'div')
+    topics.className='topics'
     for(const [key,copy] of Object.entries(themes)){
       const shots=c.captures.filter(item=>(item.theme||'autres')===key)
       if(!shots.length) continue
       const [heading,comment]=copy[fr?0:1]
-      add(box,'h3',heading)
-      add(box,'p',comment)
-      const gallery=add(box,'div')
-      gallery.className='grid gallery'
-      shots.forEach(item=>{
-      const b=add(gallery,'button')
-      const img=add(b,'img')
-      img.alt=''
-      img.loading='lazy'
-      img.src=asset(item.file)
-      add(b,'span',label(item)+' ↗')
-      b.onclick=()=>{
-        large.src=img.src
-        large.alt=label(item)
-        caption.textContent=label(item)
-        dialog.showModal()
+      const group=add(topics,'article')
+      add(group,'h3',heading)
+      add(group,'p',comment)
+      const gallery=add(group,'div')
+      gallery.className='gallery'
+      for(const item of shots){
+        const index=ordered.push(item)-1
+        const b=add(gallery,'button')
+        const img=add(b,'img')
+        img.alt=''
+        img.loading='lazy'
+        img.src=asset(item.file)
+        add(b,'span',label(item)+' ↗')
+        b.onclick=()=>{show(index);dialog.showModal()}
       }
-      })
+    }
+    if(ordered.length>1){
+      add(dialog,'button',fr?'Précédent':'Previous').onclick=()=>show(current-1)
+      add(dialog,'button',fr?'Suivant':'Next').onclick=()=>show(current+1)
+      dialog.onkeydown=e=>{
+        if(e.key==='ArrowLeft') show(current-1)
+        if(e.key==='ArrowRight') show(current+1)
+      }
     }
   }
   if(c.video) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)

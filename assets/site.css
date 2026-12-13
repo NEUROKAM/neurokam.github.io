@@ -140,3 +140,20 @@ footer .coord a{color:var(--mint)}
 dialog img{max-height:78vh}
 dialog{max-width:96vw;max-height:95vh}
 @media(max-width:760px){.lead{flex-direction:column}.coord{display:grid;grid-template-columns:1fr;gap:3px}}
+.brand img{background:white;border-radius:12px;height:auto;object-fit:contain}
+:root{--green:#006957;--mint:#66e6c7}
+.intro{background:radial-gradient(ellipse at top right,#00678c,transparent 68%),var(--navy)}
+.four article{border-color:#008775}
+.four article:nth-child(even){border-color:#0867b7}
+@media(max-width:360px){.brand{font-size:16px}}
+#media section{background:#f2f8fa}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:24px}
+.topics article{display:flex;flex-direction:column}
+.topics p{margin:14px 0 24px}
+.gallery{margin-top:auto;display:grid;gap:16px}
+.gallery img{width:min(100%,238px);height:auto;max-height:none;aspect-ratio:1/2}
+.gallery span{display:block;font-size:16px;padding:4px}
+dialog{padding:16px;text-align:center}
+dialog img{height:auto;max-height:64vh;margin:12px auto}
+dialog p{margin:10px auto;max-width:42ch}
+dialog button{margin:3px}
