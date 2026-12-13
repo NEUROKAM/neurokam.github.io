@@ -59,3 +59,31 @@ for path in Path('assets').rglob('*'):
 for js in Path('assets').glob('*.js'):
     subprocess.run(['node','--check',js],check=True)
 print(len(paths),'pages vérifiées')
+
+# Toutes les rubriques partagent la navigation de l'accueil de leur langue.
+def navigation(source):
+    return re.findall('href="([^"]+)"',re.search('<nav id="nav">(.*?)</nav>',source,re.S)[1])
+
+for fr in Path('.').glob('*.html'):
+    if fr.name=='404.html':
+        continue
+    for directory,lang in [(Path('.'),'fr'),(Path('en'),'en')]:
+        path=directory/fr.name
+        raw=path.read_text()
+        assert navigation(raw)==navigation((directory/'index.html').read_text()),path
+        assert f'<html lang="{lang}">' in raw,path
+        assert f'href="{("en/" if lang=="fr" else "../")+fr.name}"' in raw,path
+        image=re.search('property="og:image" content="([^"]+)"',raw)[1]
+        assert image.startswith(root) and Path(image.removeprefix(root)).is_file(),image
+        if path.name=='index.html':
+            assert raw.split('id="faq"',1)[1].count('<summary>')==14
+        if path.name=='promoteur.html':
+            assert raw.count('<blockquote>')==1 and 'Sourô Sanou' in raw
+from zipfile import ZipFile
+for lang in ['fr','en']:
+    with ZipFile(f'assets/kit-presse-{lang}.zip') as archive:
+        assert not archive.testzip()
+        assert set(archive.namelist())=={'NEUROKAM.txt','NEUROKAM.jpg','logo-officiel.png'}
+    for kind in ['media-kit','investisseurs','catalogue']:
+        data=Path(f'assets/{kind}-{lang}.pdf').read_bytes()
+        assert data.startswith(b'%PDF') and data.strip().endswith(b'%%EOF')
