@@ -2,7 +2,7 @@
 const contenus = {
   email: 'siamboklay1@gmail.com',
   telephone: '+226 72 03 25 99',
-  whatsapp: '22672032599',
+  whatsappConfirme: false, whatsapp: '22672032599',
   ville: 'Bobo-Dioulasso, Burkina Faso',
   site: 'https://neurokam.github.io/',
   reseaux: [], formulaire: '',
@@ -80,10 +80,11 @@ const contenus = {
     "fr": "Précautions pour les aidants avant une mobilisation",
     "en": "Precautions for caregivers before assisted movement"
   }
-], video: '',
+], video: '', presentation: '', documentation: '', apk: '', apkAutorise: false,
+  audience: false,
   objectifs: {
     contenus: 50, audio: 20, langues: 2, videos: 10, exercices: 20,
-    testeurs: 50, professionnels: 10, structures: 5, rapports: 1
+    testeurs: 50, professionnels: 10, structures: 5, rapports: 1, partenaires: 2, demonstration: 1
   },
   catalogue: { fr: 'catalogue-fr.html', en: 'catalogue-en.html', pdfFr: 'catalogue-fr.pdf', pdfEn: 'catalogue-en.pdf' }
 }
