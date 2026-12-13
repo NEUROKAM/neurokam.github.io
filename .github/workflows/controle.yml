@@ -1,0 +1,14 @@
+name: Contrôle du site
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  statique:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 outils/controle.py
+      - run: python3 outils/synchroniser.py --check

@@ -1,0 +1,61 @@
+"""Contrôle statique sans dépendances. Exécuter depuis la racine."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlparse, urljoin
+from xml.etree import ElementTree
+import re, json, subprocess
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+root = 'https://neurokam.github.io/'
+urls = {e[0].text for e in ElementTree.parse('sitemap.xml').getroot()}
+paths = [*Path('.').glob('*.html'), *Path('en').glob('*.html'), *Path('assets').glob('*.html')]
+titles = set()
+seen = set()
+for path in paths:
+    page = Page(path)
+    raw = path.read_text()
+    title = re.search('<title>(.*?)</title>', raw)[1]
+    assert title not in titles, path
+    titles.add(title)
+    canonical = root + str(path).replace('index.html','')
+    if path.name != '404.html':
+        seen.add(canonical)
+        assert sum(tag == 'h1' for tag,a in page.tags) == 1, path
+        assert any(a.get('rel')=='canonical' and a.get('href')==canonical for tag,a in page.tags), path
+        assert any(a.get('name')=='description' and a.get('content') for tag,a in page.tags), path
+        assert {a['hreflang'] for tag,a in page.tags if 'hreflang' in a} == {'fr','en'}, path
+        assert any(a.get('property')=='og:url' and a.get('content')==canonical for tag,a in page.tags), path
+        if path.parent.name != 'assets':
+            assert Path(path.name).exists() and Path('en',path.name).exists()
+            assert json.loads(re.search('application/ld\\+json">(.*?)</script>',raw)[1])['url']==canonical
+    for tag,a in page.tags:
+        if tag=='img':
+            assert 'alt' in a, path
+        link = a.get('href') or a.get('src')
+        if not link:
+            continue
+        dest = urlparse(urljoin(canonical,link))
+        assert dest.scheme in ('https','tel','mailto'), link
+        if dest.netloc!='neurokam.github.io':
+            continue
+        target = Path(dest.path.lstrip('/'))
+        if target.is_dir():
+            target /= 'index.html'
+        assert target.is_file(), (path,link)
+        if dest.fragment:
+            assert f'id="{dest.fragment}"' in target.read_text(), (path,link)
+assert seen == urls, seen ^ urls
+for path in Path('assets').rglob('*'):
+    if path.is_file():
+        assert path.stat().st_size < (2000000 if path.suffix=='.pdf' else 400000), path
+for js in Path('assets').glob('*.js'):
+    subprocess.run(['node','--check',js],check=True)
+print(len(paths),'pages vérifiées')

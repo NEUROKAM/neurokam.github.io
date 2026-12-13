@@ -61,7 +61,7 @@ const themes={
 if(document.querySelector('#media')){
   if(c.captures.length){
     const box=block('media',fr?'Le prototype en images':'Inside the prototype')
-    add(box,'p',fr?'Captures de la bêta Android 2.0 en français. Sélectionnez un écran pour l’agrandir. Le numéro 15 affiché dans cette version de test peut varier selon le pays. En cas d’urgence, utilisez le numéro local des secours.':'Screenshots of the French Android 2.0 beta. Select a screen to enlarge it. The number 15 displayed in this test version may not apply in your country. In an emergency, call your local emergency services.')
+    add(box,'p',fr?'Captures de la bêta Android 2.0 en français. Sélectionnez un écran pour l’agrandir. La barre supérieure de test a été masquée. En cas d’urgence, utilisez le numéro local des secours.':'Screenshots of the French Android 2.0 beta. Select a screen to enlarge it. The test header has been hidden. In an emergency, call your local emergency services.')
     const dialog=add(box,'dialog')
     dialog.setAttribute('aria-label',fr?'Agrandissement':'Enlarged view')
     add(dialog,'button',fr?'Fermer':'Close').onclick=()=>dialog.close()
@@ -110,27 +110,49 @@ if(document.querySelector('#media')){
   if(https(c.video)) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
 }
 for(const [id,title,list] of [
-  ['news',fr?'Actualités':'News',c.actualites.filter(i=>i.publie===true && i.date && translated(i) && (i.type!=='partenariat'||i.confirme===true))],
-  ['profiles',fr?'L’équipe en détail':'Team profiles',c.profils.filter(i=>i.autorise===true && i.nom && translated(i))],
-  ['documents',fr?'Centre de documentation':'Document centre',c.documents.filter(i=>i.autorise===true && i.finalise===true && local(i.file) && translated(i))]
+  ['news',fr?'Actualités':'News',c.actualites.filter(i=>i.publie===true && i.date && translated(i.titre) && translated(i.categorie) && i.auteur && translated(i) && (i.type!=='partenariat'||i.confirme===true))],
+  ['profiles',fr?'L’équipe en détail':'Team profiles',c.profils.filter(i=>i.publie===true && i.autorise===true && i.nom && translated(i))],
+  ['documents',fr?'Centre de documentation':'Document centre',c.documents.filter(i=>i.autorise===true && i.publie===true && i.date && i.taille && i.version && i.langue && translated(i.description) && i.finalise===true && local(i.file) && translated(i))]
 ]){
   if(!list.length||!document.getElementById(id)) continue
   const grid=add(block(id,title),'div')
   grid.className='grid'
+  if(id==='news'){
+    list.sort((a,b)=>b.date.localeCompare(a.date))
+    if(document.querySelector('.hero')) list.splice(3)
+    if(list.length>5){
+      const filter=document.createElement('label')
+      filter.textContent=fr?'Filtrer par sujet ou catégorie':'Filter by topic or category'
+      grid.before(filter)
+      const field=add(filter,'input')
+      field.type='search'
+      field.oninput=()=>{for(const card of grid.children) card.hidden=!card.textContent.toLowerCase().includes(field.value.toLowerCase())}
+    }
+  }
   for(const item of list){
     const card=add(grid,'article')
     if(id==='documents'){
-      button(card,label(item),asset(item.file)).download=''
+      add(card,'h3',label(item))
+      add(card,'p',label(item.description))
+      add(card,'p',[item.langue,item.version,item.date,item.file.split('.').pop().toUpperCase(),item.taille].join(' · '))
+      button(card,fr?'Consulter':'Open',asset(item.file))
+      button(card,fr?'Télécharger':'Download',asset(item.file)).download=''
       continue
     }
-    if(local(item.photo)){
+    if(item.photoAutorisee===true && local(item.photo)){
       const img=add(card,'img')
       img.src=asset(item.photo)
       img.alt=''
       img.loading='lazy'
     }
     if(id==='news' && item.sponsor) add(card,'small',(fr?'Soutenu par ':'Supported by ')+item.sponsor)
-    add(card,'h3',item.nom||item.date)
+    add(card,'h3',item.nom||label(item.titre))
+    if(id==='news') add(card,'p',[item.date,label(item.categorie),item.auteur].join(' · '))
+    if(translated(item.contenu)) {
+      const details=add(card,'details')
+      add(details,'summary',fr?'Lire la suite':'Read more')
+      add(details,'p',label(item.contenu))
+    }
     add(card,'p',label(item))
     if(https(item.url)) button(card,fr?'En savoir plus':'Learn more',item.url)
   }
@@ -149,7 +171,12 @@ more.addEventListener('keydown',event=>{
 })
 
 const requests={
-  kit:[['Demander le Media Kit','Bonjour NEUROKAM, je souhaite recevoir le Media Kit 2027 pour mon organisation. Pourriez-vous me préciser les modalités de transmission ?'],['Request the Media Kit','Hello NEUROKAM, I would like to request the 2027 Media Kit for my organisation. Could you explain how to obtain it?']],
+  meeting:[['Organiser un échange','Bonjour, pouvons-nous convenir d’un échange sur le pilote ?'],['Arrange a meeting','Hello, could we arrange a meeting about the pilot?']],
+  sponsor:[['Parrainage','Bonjour, notre organisation souhaite soutenir un programme.'],['Sponsorship','Hello, our organisation would like to sponsor a programme.']],
+  science:[['Collaboration scientifique','Bonjour, je souhaite échanger sur le protocole du pilote.'],['Research collaboration','Hello, I would like to discuss the pilot protocol.']],
+  press:[['Presse et médias','Bonjour, je souhaite solliciter un entretien.'],['Press and media','Hello, I would like to request an interview.']],
+  tech:[['Collaboration technologique','Bonjour, je souhaite proposer un appui technique.'],['Technology collaboration','Hello, I would like to offer technical support.']],
+  kit:[['Demander le Media Kit 2027','Bonjour NEUROKAM, je souhaite recevoir le Media Kit 2027 pour mon organisation. Pourriez-vous me préciser les modalités de transmission ?'],['Request the 2027 Media Kit','Hello NEUROKAM, I would like to request the 2027 Media Kit for my organisation. Could you explain how to obtain it?']],
   general:[['Contacter NEUROKAM','Bonjour NEUROKAM, je souhaite échanger avec votre équipe au sujet du projet.'],['Contact NEUROKAM','Hello NEUROKAM, I would like to speak with your team about the project.']],
   pro:[['Demander une proposition de partenariat','Bonjour NEUROKAM, je souhaite recevoir une proposition de partenariat adaptée à mon organisation. Pourrions-nous échanger sur nos objectifs ?'],['Request a partnership proposal','Hello NEUROKAM, I would like a partnership proposal tailored to my organisation. Could we discuss our goals?']],
   demo:[['Demander une démonstration du prototype','Bonjour NEUROKAM, serait-il possible de découvrir le prototype mobile lors d’une démonstration ?'],['Request a prototype demonstration','Hello NEUROKAM, could we arrange a demonstration of the mobile prototype?']],
@@ -167,8 +194,8 @@ document.querySelectorAll('[data-requests]').forEach(box=>{
     card.id=key
     add(card,box.closest('#contact')?'h3':'h2',title)
     const email=button(card,fr?'Courriel':'Email','mailto:'+c.email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(message))
-    const wa=button(card,'WhatsApp','https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(message))
-    for(const a of [email,wa]) a.setAttribute('aria-label',a.textContent+' · '+title)
+    const wa=c.whatsappConfirme && button(card,'WhatsApp','https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(message))
+    for(const a of [email,wa].filter(Boolean)) a.setAttribute('aria-label',a.textContent+' · '+title)
   }
 })
 const icons={
@@ -179,7 +206,7 @@ const icons={
 document.querySelectorAll('.coord').forEach(box=>{
   box.replaceChildren()
   for(const [text,url] of [[c.email,'mailto:'+c.email],[c.telephone,'tel:'+c.telephone.replaceAll(' ','')],['WhatsApp','https://wa.me/'+c.whatsapp],[new URL(c.site).hostname,c.site]]){
-    add(box,'a',text).href=url
+    if(text!=='WhatsApp'||c.whatsappConfirme) add(box,'a',text).href=url
   }
   for(const r of c.reseaux){
     if(!r.nom || !https(r.url)) continue
@@ -202,19 +229,23 @@ if(lead){
   }
 }
 document.querySelectorAll('.metrics strong').forEach((el,i)=>{
-  el.textContent=c.objectifs[['contenus','audio','langues','videos','exercices','testeurs','professionnels','structures','rapports'][i]]
+  el.textContent=c.objectifs[['contenus','audio','langues','videos','exercices','testeurs','professionnels','structures','rapports','partenaires','demonstration'][i]]
 })
 if(document.getElementById('documents') && Object.values(c.catalogue).every(local)){
   const wrap=block('documents',fr?'Catalogue institutionnel':'Institutional catalogue')
+  add(wrap,'p',fr?'Mission, captures de la bêta, équipe et objectifs du pilote.':'Mission, beta screenshots, team and pilot targets.')
   button(wrap,fr?'Lire en ligne':'Read online',asset(label(c.catalogue)))
   for(const [name,file] of [['Français · PDF',c.catalogue.pdfFr],['English · PDF',c.catalogue.pdfEn]]){
-    button(wrap,name,asset(file)).download=''
+    const row=add(wrap,'div')
+    add(row,'p',name+' · v3.0 · 2026-12-13 · '+(file===c.catalogue.pdfFr?'1470':'1466')+' KiB')
+    button(row,fr?'Consulter '+name:'View '+name,asset(file))
+    button(row,(fr?'Télécharger ':'Download ')+name,asset(file)).download=''
   }
 }
 
 if(document.getElementById('supporters')){
   const approved=c.partenaires.filter(i=>i.confirme===true && i.autorise===true &&
-    i.nom && i.periode && translated(i) && translated(i.programme))
+    i.publie===true && i.nom && i.debut && i.fin && i.categorie && translated(i) && translated(i.programme))
   if(approved.length){
     const grid=add(block('supporters',fr?'Programmes soutenus':'Supported programmes'),'div')
     grid.className='grid'
@@ -230,7 +261,8 @@ if(document.getElementById('supporters')){
       add(card,'h3',i.nom)
       add(card,'p',label(i))
       add(card,'strong',label(i.programme))
-      add(card,'p',i.periode)
+      add(card,'p',label(i.categorie)+' · '+i.debut+' – '+i.fin)
+      if(https(i.url)) button(card,i.nom,i.url)
     }
   }
 }
@@ -251,4 +283,25 @@ for(const id of ['observations','projections']){
 }
 if(document.getElementById('videos') && https(c.video)){
   button(block('videos',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
+}
+
+if(document.getElementById('media')){
+  for(const [name,url] of [[fr?'Présentation interactive':'Interactive overview',c.presentation],[fr?'Documentation technique':'Technical documentation',c.documentation],['Android APK',c.apkAutorise && c.apk]]){
+    if(https(url)) button(block('media',name),name,url)
+  }
+}
+// Événements locaux uniquement, sans identifiant ni transmission réseau.
+if(c.audience===true){
+  const signal=detail=>document.dispatchEvent(new CustomEvent('neurokam',{detail}))
+  signal('page')
+  if(document.getElementById('media')) signal('prototype')
+  if(document.querySelector('.programmes')) signal('programmes')
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a')
+    if(!a)return
+    if(a.hasAttribute('download')) signal('download')
+    const key=a.dataset.request||a.closest('article')?.id
+    if(['demo','pro','benevole'].includes(key)) signal(key)
+    if(a.closest('#apply')) signal('form')
+  })
 }

@@ -1,0 +1,1 @@
+{"rules":{"close-order":"error","no-dup-id":"error","no-dup-attr":"error","element-required-attributes":"error","element-permitted-content":"error","no-missing-references":"error","void-content":"error","no-implicit-close":"error"}}
