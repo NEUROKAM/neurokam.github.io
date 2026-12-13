@@ -41,11 +41,16 @@
       }
     },
     "phases": {
-      "Conception · réalisée": "Besoins identifiés, projet structuré et prototype développé.",
-      "Consolidation · en cours": "Améliorer la bêta, les contenus, les langues et l’accessibilité.",
-      "Pilote · en préparation": "Recruter des testeurs et soignants, observer les usages, recueillir les retours et corriger.",
-      "Déploiement · envisagé": "Élargir les activités communautaires, les collaborations, les langues et les fonctionnalités.",
-      "Expansion · perspective": "Étudier une extension nationale puis des coopérations régionales, africaines et internationales."
+      "Conception · réalisée": "Identifier les besoins des familles.",
+      "Prototype · réalisé": "Développer la bêta Android 2.0.",
+      "Consolidation · en cours": "Améliorer l’accessibilité et la stabilité.",
+      "Production · en cours": "Compléter et relire les fiches en français.",
+      "Mobilisation linguistique · en préparation": "Associer les locuteurs au choix des termes.",
+      "Pilote · en préparation": "Définir le protocole et recruter après autorisation.",
+      "Évaluation · prévue": "Vérifier la compréhension et corriger les difficultés.",
+      "Déploiement · envisagé": "Commencer avec des structures locales selon les résultats.",
+      "Extension nationale · perspective": "Étudier les besoins de chaque région du Burkina Faso.",
+      "Coopérations internationales · perspective": "Explorer des collaborations africaines puis internationales."
     }
   },
   "en": {
@@ -90,11 +95,16 @@
       }
     },
     "phases": {
-      "Design · completed": "Needs identified, project structured and prototype developed.",
-      "Consolidation · ongoing": "Improve the beta, content, languages and accessibility.",
-      "Pilot · in preparation": "Recruit testers and clinicians, assess usability, gather feedback and make corrections.",
-      "Rollout · proposed": "Expand community activities, collaborations, languages and features.",
-      "Expansion · potential": "Explore national rollout, regional partnerships and African and international cooperation."
+      "Design · completed": "Identify family needs.",
+      "Prototype · completed": "Develop the Android 2.0 beta.",
+      "Refinement · underway": "Improve accessibility and stability.",
+      "Content production · underway": "Expand and review French guides.",
+      "Language outreach · in preparation": "Engage speakers in choosing terms.",
+      "Pilot · in preparation": "Define the protocol and recruit after approval.",
+      "Evaluation · planned": "Test comprehension and address difficulties.",
+      "Rollout · proposed": "Start with local facilities depending on findings.",
+      "National expansion · potential": "Assess needs across Burkina Faso.",
+      "International cooperation · potential": "Explore African and wider international collaboration."
     }
   }
 }

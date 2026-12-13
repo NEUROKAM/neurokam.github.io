@@ -10,3 +10,7 @@ Priorités retenues avant édition
 * Réduire les répétitions accueil/projet/impact, expliciter les limites de la bêta, les programmes, le parcours linguistique, les fonctions proposées et les étapes du pilote. Compléter les objectifs sous réserve.
 * Remplacer les niveaux dispersés par un comparatif, séparer information publique et contractualisation privée. Ajouter presse et Media Kit, métadonnées documentaires, filtres et contrôles de publication.
 * Ajouter tests reproductibles et documentation. Voir ASSETS_REQUIRED pour les autorisations manquantes.
+
+## Préparation de la version 3.1
+
+Référence initiale 6e8cfa2. Comparaison avant édition de la branche main avec les réponses HTTPS de GitHub Pages, 79 fichiers identiques sans paramètre. Les 47 HTML ont passé les contrôles statiques. Les 11 écrans réels, le logo officiel, les 2 catalogues PDF et les 2 catalogues web ont été conservés. La page Prototype utilisait déjà la navigation commune. Le texte introductif des langues réduisait à tort le périmètre apparent à trois langues. Il manquait le profil complet, les documents partenaires et jurys, les dossiers presse, les aperçus thématiques et des étapes de suivi distinctes. Les informations sur le CHU décrivent uniquement le parcours professionnel du promoteur.

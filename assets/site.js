@@ -42,7 +42,7 @@ function button(el,text,url){
 if(https(c.formulaire) && document.querySelector('#apply')){
   const el=document.querySelector('#apply')
   el.replaceChildren()
-  button(el,fr?'Candidater sur le formulaire externe':'Apply on the external form',c.formulaire)
+  button(el,fr?'Rejoindre NEUROKAM Multilingue':'Join Multilingual NEUROKAM',c.formulaire)
 }
 /* THEMES */
 const themes={
@@ -110,7 +110,7 @@ if(document.querySelector('#media')){
   if(https(c.video)) button(block('media',fr?'Démonstration':'Demonstration'),fr?'Voir la vidéo':'Watch video',c.video)
 }
 for(const [id,title,list] of [
-  ['news',fr?'Actualités':'News',c.actualites.filter(i=>i.publie===true && i.date && translated(i.titre) && translated(i.categorie) && i.auteur && translated(i) && (i.type!=='partenariat'||i.confirme===true))],
+  ['news',fr?'Actualités':'News',c.actualites.filter(i=>i.publie===true && /^\d{4}-\d{2}-\d{2}$/.test(i.date) && !isNaN(Date.parse(i.date)) && new Date(i.date).toISOString().slice(0,10)===i.date && i.date<=new Date().toISOString().slice(0,10) && translated(i.contenu) && translated(i.titre) && translated(i.categorie) && i.auteur && translated(i) && (!['partenariat','partnership'].includes(i.type)||i.confirme===true))],
   ['profiles',fr?'L’équipe en détail':'Team profiles',c.profils.filter(i=>i.publie===true && i.autorise===true && i.nom && translated(i))],
   ['documents',fr?'Centre de documentation':'Document centre',c.documents.filter(i=>i.autorise===true && i.publie===true && i.date && i.taille && i.version && i.langue && translated(i.description) && i.finalise===true && local(i.file) && translated(i))]
 ]){
@@ -224,6 +224,7 @@ if(lead){
   lead.querySelector('p').textContent=label(c.promoteur)
   if(local(c.promoteur.photo)) {
     const img=add(lead,'img')
+    img.className='portrait'
     img.alt=c.promoteur.nom
     img.src=asset(c.promoteur.photo)
   }
@@ -294,6 +295,7 @@ if(document.getElementById('media')){
 if(c.audience===true){
   const signal=detail=>document.dispatchEvent(new CustomEvent('neurokam',{detail}))
   signal('page')
+  signal(fr?'fr':'en')
   if(document.getElementById('media')) signal('prototype')
   if(document.querySelector('.programmes')) signal('programmes')
   document.addEventListener('click',event=>{
@@ -304,4 +306,25 @@ if(c.audience===true){
     if(['demo','pro','benevole'].includes(key)) signal(key)
     if(a.closest('#apply')) signal('form')
   })
+}
+const professional=document.getElementById('professional')
+if(professional && https(c.promoteur.linkedin)) button(professional,'LinkedIn',c.promoteur.linkedin)
+const guide=document.getElementById('guide')
+if(guide && c.guideAutorise===true && local(c.guide)){
+  button(guide,fr?'Lire le guide':'Read the guide',asset(c.guide))
+  button(guide,fr?'Télécharger le guide':'Download the guide',asset(c.guide)).download=''
+}
+const sharing=document.querySelector('.sharing')
+if(sharing){
+  const canonical=encodeURIComponent(document.querySelector('link[rel=canonical]').href)
+  const text=encodeURIComponent(document.title)
+  for(const [network,href] of [
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+canonical],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+canonical],
+    [fr?'courriel':'email','mailto:?subject='+text+'&body='+canonical]
+  ]){
+    const a=add(sharing,'a',(fr?'Partager via ':'Share via ')+network)
+    a.href=href
+    a.rel='noreferrer noopener'
+  }
 }

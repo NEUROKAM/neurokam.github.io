@@ -10,3 +10,7 @@
 ## Contrôler ce qui est vraiment publié
 
 Dans **Settings → Pages**, vérifier **Deploy from a branch**, **main**, **/ (root)** et HTTPS. Ne rien modifier si ces réglages sont déjà présents. Après succès de la tâche Pages de la bonne révision, lancer `git fetch origin main` puis `python3 outils/publication.py origin/main` avec Python 3.9+, Git et curl. Le contrôle compare les octets de chaque page, des ressources, du sitemap et de robots.txt. Si un fichier diffère, il essaie une URL avec paramètre et signale les divergences, y compris les caches possibles. Une différence isolée ne justifie pas de republier. Vérifier aussi en navigation privée, contrôler l’URL exacte et comparer à nouveau après expiration du cache.
+
+## Points de contrôle 3.1
+
+Attendre l’accord du promoteur sur la biographie, le message et l’usage du portrait. Vérifier les deux éditions de promoteur.html, investisseurs.html, media-kit.html et presse.html, les fichiers à télécharger et les images de partage. Après la fusion autorisée, confirmer le succès de Pages sur le commit de fusion et relancer le comparateur. Vérifier à nouveau le portrait sur les pages et dans les documents si sa diffusion a été validée.

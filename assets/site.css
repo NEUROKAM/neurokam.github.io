@@ -228,3 +228,20 @@ html:not(.js) #menu{display:block;width:44px;height:48px;visibility:hidden}
 .updates{padding:0;list-style:none;max-width:46rem}
 .updates a{display:block;padding:12px 0;border-bottom:1px solid #b4dcd4}
 @media(max-width:840px){.hero .wrap{padding-top:24px}.release{margin-bottom:16px}}
+
+/* Présentation 3.1 */
+.founder{display:flex;align-items:flex-start;gap:clamp(24px,5vw,72px)}
+.founder>div{min-width:0}
+.portrait,.lead img.portrait{width:min(32%,330px);height:auto;max-height:none;border-radius:var(--radius);margin:0;order:-1}
+blockquote{border-left:4px solid var(--green);margin:0 0 28px;padding-left:clamp(15px,3vw,32px)}
+blockquote p:first-child{font-size:clamp(21px,2vw,29px);line-height:1.45;color:var(--navy);margin-top:0;font-weight:600}
+.fields,.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-block:28px}
+.brief article{border:0;border-top:3px solid var(--green);border-radius:0;padding:22px 0;background:transparent}
+.brief p{margin-bottom:12px}
+.fields{padding-left:1.1em;gap:12px}
+.sharing a{color:var(--mint);display:inline-flex;align-items:center;min-height:44px}
+.sharing{display:flex;flex-wrap:wrap;column-gap:20px}
+#faq summary{padding-block:10px}
+.hero .actions a{min-height:44px}
+@media(max-width:760px){.founder{flex-direction:column}.portrait,.lead img.portrait{width:min(220px,100%);align-self:center}}
+.lead a{color:var(--mint)}
