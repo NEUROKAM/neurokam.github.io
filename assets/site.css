@@ -257,3 +257,4 @@ blockquote p:first-child{font-size:clamp(21px,2vw,29px);line-height:1.45;color:v
   .showcase .phones{width:min(84%,355px);margin:24px auto 0}
   .showcase p{font-size:1.0625rem}
 }
+.founder .portrait,.lead img.portrait{flex-shrink:0;min-width:0}.founder>div,.lead>div{min-width:0}

@@ -7,7 +7,7 @@ const contenus = {
   site: 'https://neurokam.github.io/',
   guide: '', guideAutorise: false, reseaux: [], formulaire: '',
   promoteur: {
-    nom: 'SIAMBO Cunadi Klay Romi', photo: '', linkedin: '',
+    nom: 'SIAMBO Cunadi Klay Romi', photo: 'images/team/siambo-klay-romi-portrait.webp', linkedin: '',
     fr: 'Résident en neurologie à Bobo-Dioulasso, il porte NEUROKAM pour rapprocher la neurologie des familles. Son engagement en santé numérique part d’une question concrète. Comment aider un patient et ses proches à retrouver, après la consultation, une information de prévention qu’ils comprennent ? Il souhaite adapter les supports aux langues, aux usages et aux contraintes de connexion des communautés africaines.',
     en: 'A neurology resident in Bobo-Dioulasso, he leads NEUROKAM to bring neurology closer to families. His commitment to digital health starts with a practical question. How can patients and caregivers find prevention advice they understand after a consultation? His aim is to adapt materials to the languages, everyday practices and connectivity constraints of African communities.'
   },
